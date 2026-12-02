@@ -117,7 +117,7 @@ e salvam capturas em `frontend/test-results/`, ignorado pelo Git.
 
 ## Diagramas C4 (Structurizr Lite)
 
-Os diagramas da arquitetura estão definidos em [structurizr/workspace.dsl](./structurizr/workspace.dsl). O workspace inclui contexto, containers, componentes organizados segundo a Clean Architecture, um mapa dos módulos de código existentes e fluxos dinâmicos.
+Os diagramas da arquitetura estão definidos em [structurizr/workspace.dsl](./structurizr/workspace.dsl). O workspace inclui contexto, containers e componentes organizados segundo a Clean Architecture. O C4 de código é um diagrama UML gerado dos tipos TypeScript do backend.
 
 Para iniciar a visualização local com Docker Compose:
 
@@ -133,6 +133,15 @@ docker compose down
 
 O workspace é montado no container a partir do diretório `structurizr/`, então alterações no DSL ficam disponíveis ao servidor local.
 Se seu usuário no host não tiver UID/GID `1000:1000`, informe os valores correspondentes nas variáveis `STRUCTURIZR_UID` e `STRUCTURIZR_GID` ao executar o Compose, para que o servidor possa gravar nesse diretório.
+
+Para regenerar o diagrama UML C4 de código após alterar os tipos do backend, execute na raiz:
+
+```sh
+npm run uml:code --workspace @mh-coworking/backend
+```
+
+O comando gera `structurizr/c4-codigo.svg` localmente com `tsuml2`. Ao clicar em um componente no C3, o Structurizr abre essa vista C4 de código.
+Depois de regenerar, recarregue o workspace com `docker compose restart structurizr`.
 
 ### Como ler a arquitetura
 

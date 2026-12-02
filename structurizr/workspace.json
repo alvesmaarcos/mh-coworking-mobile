@@ -3,303 +3,8 @@
   "description" : "Arquitetura C4 da API de reservas, organizada em camadas de Clean Architecture conforme o código existente.",
   "documentation" : { },
   "id" : 1,
-  "lastModifiedDate" : "2026-11-24T03:24:32Z",
+  "lastModifiedDate" : "2026-12-01T19:50:00Z",
   "model" : {
-    "customElements" : [ {
-      "description" : "Conexão better-sqlite3 com database.db.",
-      "id" : "82",
-      "metadata" : "Módulo JavaScript",
-      "name" : "src/repositories/database.js",
-      "properties" : {
-        "structurizr.dsl.identifier" : "codeDatabase"
-      },
-      "tags" : "Element,Code"
-    }, {
-      "description" : "Adaptador de persistência de reserva.",
-      "id" : "81",
-      "metadata" : "Módulo JavaScript",
-      "name" : "src/repositories/reservaRepository.js",
-      "properties" : {
-        "structurizr.dsl.identifier" : "codeReservaRepository"
-      },
-      "relationships" : [ {
-        "description" : "Usa a conexão",
-        "destinationId" : "82",
-        "id" : "103",
-        "sourceId" : "81",
-        "tags" : "Relationship"
-      } ],
-      "tags" : "Element,Code"
-    }, {
-      "description" : "Adaptador de persistência de sala.",
-      "id" : "80",
-      "metadata" : "Módulo JavaScript",
-      "name" : "src/repositories/salaRepository.js",
-      "properties" : {
-        "structurizr.dsl.identifier" : "codeSalaRepository"
-      },
-      "relationships" : [ {
-        "description" : "Usa a conexão",
-        "destinationId" : "82",
-        "id" : "102",
-        "sourceId" : "80",
-        "tags" : "Relationship"
-      } ],
-      "tags" : "Element,Code"
-    }, {
-      "description" : "Adaptador de persistência de usuário.",
-      "id" : "79",
-      "metadata" : "Módulo JavaScript",
-      "name" : "src/repositories/usuarioRepository.js",
-      "properties" : {
-        "structurizr.dsl.identifier" : "codeUsuarioRepository"
-      },
-      "relationships" : [ {
-        "description" : "Usa a conexão",
-        "destinationId" : "82",
-        "id" : "101",
-        "sourceId" : "79",
-        "tags" : "Relationship"
-      } ],
-      "tags" : "Element,Code"
-    }, {
-      "description" : "Regras e casos de uso de reserva.",
-      "id" : "78",
-      "metadata" : "Módulo JavaScript",
-      "name" : "src/services/reservaService.js",
-      "properties" : {
-        "structurizr.dsl.identifier" : "codeReservaService"
-      },
-      "relationships" : [ {
-        "description" : "Consulta sala",
-        "destinationId" : "80",
-        "id" : "99",
-        "sourceId" : "78",
-        "tags" : "Relationship"
-      }, {
-        "description" : "Consulta e persiste",
-        "destinationId" : "81",
-        "id" : "100",
-        "sourceId" : "78",
-        "tags" : "Relationship"
-      } ],
-      "tags" : "Element,Code"
-    }, {
-      "description" : "Regras e casos de uso de sala.",
-      "id" : "77",
-      "metadata" : "Módulo JavaScript",
-      "name" : "src/services/salaService.js",
-      "properties" : {
-        "structurizr.dsl.identifier" : "codeSalaService"
-      },
-      "relationships" : [ {
-        "description" : "Usa",
-        "destinationId" : "80",
-        "id" : "98",
-        "sourceId" : "77",
-        "tags" : "Relationship"
-      } ],
-      "tags" : "Element,Code"
-    }, {
-      "description" : "Regras e casos de uso de usuário.",
-      "id" : "76",
-      "metadata" : "Módulo JavaScript",
-      "name" : "src/services/usuarioService.js",
-      "properties" : {
-        "structurizr.dsl.identifier" : "codeUsuarioService"
-      },
-      "relationships" : [ {
-        "description" : "Usa",
-        "destinationId" : "79",
-        "id" : "97",
-        "sourceId" : "76",
-        "tags" : "Relationship"
-      } ],
-      "tags" : "Element,Code"
-    }, {
-      "description" : "Adaptador HTTP para operações de reserva.",
-      "id" : "75",
-      "metadata" : "Módulo JavaScript",
-      "name" : "src/controllers/reservaController.js",
-      "properties" : {
-        "structurizr.dsl.identifier" : "codeReservaController"
-      },
-      "relationships" : [ {
-        "description" : "Invoca",
-        "destinationId" : "78",
-        "id" : "96",
-        "sourceId" : "75",
-        "tags" : "Relationship"
-      } ],
-      "tags" : "Element,Code"
-    }, {
-      "description" : "Adaptador HTTP para operações de sala.",
-      "id" : "74",
-      "metadata" : "Módulo JavaScript",
-      "name" : "src/controllers/salaController.js",
-      "properties" : {
-        "structurizr.dsl.identifier" : "codeSalaController"
-      },
-      "relationships" : [ {
-        "description" : "Invoca",
-        "destinationId" : "77",
-        "id" : "95",
-        "sourceId" : "74",
-        "tags" : "Relationship"
-      } ],
-      "tags" : "Element,Code"
-    }, {
-      "description" : "Adaptador HTTP para operações de usuário.",
-      "id" : "73",
-      "metadata" : "Módulo JavaScript",
-      "name" : "src/controllers/usuarioController.js",
-      "properties" : {
-        "structurizr.dsl.identifier" : "codeUsuarioController"
-      },
-      "relationships" : [ {
-        "description" : "Invoca",
-        "destinationId" : "76",
-        "id" : "94",
-        "sourceId" : "73",
-        "tags" : "Relationship"
-      } ],
-      "tags" : "Element,Code"
-    }, {
-      "description" : "Middleware de autenticação bearer JWT.",
-      "id" : "72",
-      "metadata" : "Módulo JavaScript",
-      "name" : "src/middlewares/auth.js",
-      "properties" : {
-        "structurizr.dsl.identifier" : "codeAuth"
-      },
-      "tags" : "Element,Code"
-    }, {
-      "description" : "Rotas de horários e reservas.",
-      "id" : "71",
-      "metadata" : "Módulo JavaScript",
-      "name" : "src/routes/reservaRoutes.js",
-      "properties" : {
-        "structurizr.dsl.identifier" : "codeReservaRoutes"
-      },
-      "relationships" : [ {
-        "description" : "Encaminha requisições",
-        "destinationId" : "75",
-        "id" : "90",
-        "sourceId" : "71",
-        "tags" : "Relationship"
-      }, {
-        "description" : "Protege operações autenticadas",
-        "destinationId" : "72",
-        "id" : "93",
-        "sourceId" : "71",
-        "tags" : "Relationship"
-      } ],
-      "tags" : "Element,Code"
-    }, {
-      "description" : "Rotas de consulta e administração de salas.",
-      "id" : "70",
-      "metadata" : "Módulo JavaScript",
-      "name" : "src/routes/salaRoutes.js",
-      "properties" : {
-        "structurizr.dsl.identifier" : "codeSalaRoutes"
-      },
-      "relationships" : [ {
-        "description" : "Encaminha requisições",
-        "destinationId" : "74",
-        "id" : "89",
-        "sourceId" : "70",
-        "tags" : "Relationship"
-      }, {
-        "description" : "Protege operações administrativas",
-        "destinationId" : "72",
-        "id" : "92",
-        "sourceId" : "70",
-        "tags" : "Relationship"
-      } ],
-      "tags" : "Element,Code"
-    }, {
-      "description" : "Rotas de cadastro, login e perfil.",
-      "id" : "69",
-      "metadata" : "Módulo JavaScript",
-      "name" : "src/routes/usuarioRoutes.js",
-      "properties" : {
-        "structurizr.dsl.identifier" : "codeUsuarioRoutes"
-      },
-      "relationships" : [ {
-        "description" : "Encaminha requisições",
-        "destinationId" : "73",
-        "id" : "88",
-        "sourceId" : "69",
-        "tags" : "Relationship"
-      }, {
-        "description" : "Protege operações de perfil",
-        "destinationId" : "72",
-        "id" : "91",
-        "sourceId" : "69",
-        "tags" : "Relationship"
-      } ],
-      "tags" : "Element,Code"
-    }, {
-      "description" : "Agrega os módulos de rotas.",
-      "id" : "68",
-      "metadata" : "Módulo JavaScript",
-      "name" : "src/routes/index.js",
-      "properties" : {
-        "structurizr.dsl.identifier" : "codeRoutes"
-      },
-      "relationships" : [ {
-        "description" : "Agrega",
-        "destinationId" : "69",
-        "id" : "85",
-        "sourceId" : "68",
-        "tags" : "Relationship"
-      }, {
-        "description" : "Agrega",
-        "destinationId" : "70",
-        "id" : "86",
-        "sourceId" : "68",
-        "tags" : "Relationship"
-      }, {
-        "description" : "Agrega",
-        "destinationId" : "71",
-        "id" : "87",
-        "sourceId" : "68",
-        "tags" : "Relationship"
-      } ],
-      "tags" : "Element,Code"
-    }, {
-      "description" : "Configura o Express, Swagger UI, arquivos estáticos, rotas e erros.",
-      "id" : "67",
-      "metadata" : "Módulo JavaScript",
-      "name" : "src/app/App.js",
-      "properties" : {
-        "structurizr.dsl.identifier" : "codeApp"
-      },
-      "relationships" : [ {
-        "description" : "Registra as rotas",
-        "destinationId" : "68",
-        "id" : "84",
-        "sourceId" : "67",
-        "tags" : "Relationship"
-      } ],
-      "tags" : "Element,Code"
-    }, {
-      "description" : "Ponto de entrada; inicia o servidor na porta 3000.",
-      "id" : "66",
-      "metadata" : "Módulo JavaScript",
-      "name" : "src/app/server.js",
-      "properties" : {
-        "structurizr.dsl.identifier" : "codeServer"
-      },
-      "relationships" : [ {
-        "description" : "Importa a aplicação",
-        "destinationId" : "67",
-        "id" : "83",
-        "sourceId" : "66",
-        "tags" : "Relationship"
-      } ],
-      "tags" : "Element,Code"
-    } ],
     "people" : [ {
       "description" : "Consulta salas, horários e faz/cancela reservas",
       "id" : "1",
@@ -310,15 +15,15 @@
       "relationships" : [ {
         "description" : "Consulta salas e faz/cancela reservas usando",
         "destinationId" : "6",
-        "id" : "30",
+        "id" : "37",
         "sourceId" : "1",
         "tags" : "Relationship",
         "technology" : "HTTPS"
       }, {
         "description" : "Consulta salas e faz/cancela reservas usando",
         "destinationId" : "5",
-        "id" : "31",
-        "linkedRelationshipId" : "30",
+        "id" : "38",
+        "linkedRelationshipId" : "37",
         "sourceId" : "1",
         "technology" : "HTTPS"
       } ],
@@ -333,15 +38,15 @@
       "relationships" : [ {
         "description" : "Gerencia salas e acompanha reservas usando",
         "destinationId" : "6",
-        "id" : "28",
+        "id" : "35",
         "sourceId" : "2",
         "tags" : "Relationship",
         "technology" : "HTTPS"
       }, {
         "description" : "Gerencia salas e acompanha reservas usando",
         "destinationId" : "5",
-        "id" : "29",
-        "linkedRelationshipId" : "28",
+        "id" : "36",
+        "linkedRelationshipId" : "35",
         "sourceId" : "2",
         "technology" : "HTTPS"
       } ],
@@ -377,412 +82,707 @@
         "relationships" : [ {
           "description" : "Faz chamadas de API para",
           "destinationId" : "7",
-          "id" : "32",
+          "id" : "39",
           "sourceId" : "6",
           "tags" : "Relationship",
           "technology" : "JSON / HTTPS / JWT"
         }, {
           "description" : "Baixa/carrega imagens diretamente de",
           "destinationId" : "3",
-          "id" : "33",
-          "sourceId" : "6",
-          "tags" : "Relationship",
-          "technology" : "HTTPS"
-        }, {
-          "description" : "Cadastro, login e perfil",
-          "destinationId" : "11",
-          "id" : "39",
-          "sourceId" : "6",
-          "tags" : "Relationship",
-          "technology" : "JSON/HTTPS"
-        }, {
-          "description" : "Consulta e administra salas",
-          "destinationId" : "12",
           "id" : "40",
           "sourceId" : "6",
           "tags" : "Relationship",
-          "technology" : "JSON/HTTPS"
-        }, {
-          "description" : "Consulta horários, cria e cancela reservas",
-          "destinationId" : "13",
-          "id" : "41",
-          "sourceId" : "6",
-          "tags" : "Relationship",
-          "technology" : "JSON/HTTPS"
+          "technology" : "HTTPS"
         } ],
         "tags" : "Element,Container",
         "technology" : "React Native / TypeScript"
       }, {
         "components" : [ {
-          "description" : "Abre o servidor HTTP na porta 3000.",
+          "description" : "Inicia o servidor e monta as dependências do backend.",
           "documentation" : { },
-          "group" : "Adaptadores de entrada",
+          "group" : "Configuração e inicialização",
           "id" : "8",
-          "name" : "Inicialização do servidor",
+          "name" : "Servidor HTTP",
           "properties" : {
-            "structurizr.dsl.identifier" : "bootstrap"
+            "structurizr.dsl.identifier" : "server"
           },
           "relationships" : [ {
-            "description" : "Inicia",
+            "description" : "Inicia e monta",
             "destinationId" : "9",
-            "id" : "42",
+            "id" : "46",
+            "sourceId" : "8",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Resolve caminhos",
+            "destinationId" : "10",
+            "id" : "47",
             "sourceId" : "8",
             "tags" : "Relationship"
           } ],
           "tags" : "Element,Component",
-          "technology" : "src/app/server.js"
+          "technology" : "backend/src/main/server.ts",
+          "url" : "http://localhost:8080/workspace/1/diagrams#C4-codigo"
         }, {
-          "description" : "Configura JSON, arquivos públicos, documentação Swagger e tratamento de erros.",
+          "description" : "Instancia infraestrutura, casos de uso, controllers e rotas, injetando suas dependências.",
           "documentation" : { },
-          "group" : "Adaptadores de entrada",
+          "group" : "Configuração e inicialização",
           "id" : "9",
+          "name" : "Raiz de composição",
+          "properties" : {
+            "structurizr.dsl.identifier" : "composition"
+          },
+          "relationships" : [ {
+            "description" : "Cria a conexão",
+            "destinationId" : "28",
+            "id" : "48",
+            "sourceId" : "9",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Injeta",
+            "destinationId" : "25",
+            "id" : "49",
+            "sourceId" : "9",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Injeta",
+            "destinationId" : "26",
+            "id" : "50",
+            "sourceId" : "9",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Injeta",
+            "destinationId" : "27",
+            "id" : "51",
+            "sourceId" : "9",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Injeta os serviços de segurança",
+            "destinationId" : "32",
+            "id" : "52",
+            "sourceId" : "9",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Injeta o serviço de e-mail",
+            "destinationId" : "33",
+            "id" : "53",
+            "sourceId" : "9",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Monta",
+            "destinationId" : "18",
+            "id" : "54",
+            "sourceId" : "9",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Monta",
+            "destinationId" : "19",
+            "id" : "55",
+            "sourceId" : "9",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Monta",
+            "destinationId" : "20",
+            "id" : "56",
+            "sourceId" : "9",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Monta",
+            "destinationId" : "15",
+            "id" : "57",
+            "sourceId" : "9",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Monta",
+            "destinationId" : "16",
+            "id" : "58",
+            "sourceId" : "9",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Monta",
+            "destinationId" : "17",
+            "id" : "59",
+            "sourceId" : "9",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Monta",
+            "destinationId" : "13",
+            "id" : "60",
+            "sourceId" : "9",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Monta",
+            "destinationId" : "12",
+            "id" : "61",
+            "sourceId" : "9",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Monta",
+            "destinationId" : "11",
+            "id" : "62",
+            "sourceId" : "9",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "backend/src/main/composition.ts",
+          "url" : "http://localhost:8080/workspace/1/diagrams#C4-codigo"
+        }, {
+          "description" : "Resolve os diretórios raiz usados pela aplicação.",
+          "documentation" : { },
+          "group" : "Configuração e inicialização",
+          "id" : "10",
+          "name" : "Caminhos do projeto",
+          "properties" : {
+            "structurizr.dsl.identifier" : "paths"
+          },
+          "tags" : "Element,Component",
+          "technology" : "backend/src/main/paths.ts",
+          "url" : "http://localhost:8080/workspace/1/diagrams#C4-codigo"
+        }, {
+          "description" : "Configura Express, Swagger, arquivos públicos e tratamento de erros.",
+          "documentation" : { },
+          "group" : "Adaptadores de entrada — HTTP",
+          "id" : "11",
           "name" : "Aplicação HTTP",
           "properties" : {
             "structurizr.dsl.identifier" : "httpApp"
           },
           "relationships" : [ {
             "description" : "Registra as rotas",
-            "destinationId" : "10",
-            "id" : "43",
-            "sourceId" : "9",
-            "tags" : "Relationship"
-          }, {
-            "description" : "Disponibiliza /docs e /swagger.yaml",
-            "destinationId" : "18",
-            "id" : "44",
-            "sourceId" : "9",
-            "tags" : "Relationship"
-          }, {
-            "description" : "Serve /public",
-            "destinationId" : "19",
-            "id" : "45",
-            "sourceId" : "9",
-            "tags" : "Relationship"
-          } ],
-          "tags" : "Element,Component",
-          "technology" : "src/app/App.js"
-        }, {
-          "description" : "Registra os módulos de rotas de usuários, salas e reservas.",
-          "documentation" : { },
-          "group" : "Adaptadores de entrada",
-          "id" : "10",
-          "name" : "Agregador de rotas",
-          "properties" : {
-            "structurizr.dsl.identifier" : "rotas"
-          },
-          "relationships" : [ {
-            "description" : "Registra",
-            "destinationId" : "11",
-            "id" : "46",
-            "sourceId" : "10",
-            "tags" : "Relationship"
-          }, {
-            "description" : "Registra",
             "destinationId" : "12",
-            "id" : "47",
-            "sourceId" : "10",
-            "tags" : "Relationship"
-          }, {
-            "description" : "Registra",
-            "destinationId" : "13",
-            "id" : "48",
-            "sourceId" : "10",
-            "tags" : "Relationship"
-          } ],
-          "tags" : "Element,Component",
-          "technology" : "src/routes/index.js"
-        }, {
-          "description" : "Expõe cadastro, login e operações do próprio perfil.",
-          "documentation" : { },
-          "group" : "Adaptadores de entrada",
-          "id" : "11",
-          "name" : "Rotas de usuários",
-          "properties" : {
-            "structurizr.dsl.identifier" : "usuarioRoutes"
-          },
-          "relationships" : [ {
-            "description" : "Encaminha operações de usuário",
-            "destinationId" : "15",
-            "id" : "49",
+            "id" : "63",
             "sourceId" : "11",
             "tags" : "Relationship"
           }, {
-            "description" : "Protege operações do perfil",
-            "destinationId" : "14",
-            "id" : "53",
+            "description" : "Converte erros de domínio em respostas HTTP",
+            "destinationId" : "23",
+            "id" : "64",
             "sourceId" : "11",
             "tags" : "Relationship"
           } ],
           "tags" : "Element,Component",
-          "technology" : "Express Router"
+          "technology" : "backend/src/adapters/http/app.ts",
+          "url" : "http://localhost:8080/workspace/1/diagrams#C4-codigo"
         }, {
-          "description" : "Expõe consulta pública e operações administrativas de salas.",
+          "description" : "Registra endpoints e associa controllers e middleware de autenticação.",
           "documentation" : { },
-          "group" : "Adaptadores de entrada",
+          "group" : "Adaptadores de entrada — HTTP",
           "id" : "12",
-          "name" : "Rotas de salas",
+          "name" : "Rotas HTTP",
           "properties" : {
-            "structurizr.dsl.identifier" : "salaRoutes"
+            "structurizr.dsl.identifier" : "httpRoutes"
           },
           "relationships" : [ {
-            "description" : "Encaminha operações de sala",
+            "description" : "Encaminha requisições",
+            "destinationId" : "15",
+            "id" : "65",
+            "sourceId" : "12",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Encaminha requisições",
             "destinationId" : "16",
-            "id" : "50",
+            "id" : "66",
             "sourceId" : "12",
             "tags" : "Relationship"
           }, {
-            "description" : "Protege operações administrativas",
-            "destinationId" : "14",
-            "id" : "52",
-            "sourceId" : "12",
-            "tags" : "Relationship"
-          } ],
-          "tags" : "Element,Component",
-          "technology" : "Express Router"
-        }, {
-          "description" : "Expõe consulta de horários, criação, listagem e cancelamento.",
-          "documentation" : { },
-          "group" : "Adaptadores de entrada",
-          "id" : "13",
-          "name" : "Rotas de reservas",
-          "properties" : {
-            "structurizr.dsl.identifier" : "reservaRoutes"
-          },
-          "relationships" : [ {
-            "description" : "Encaminha operações de reserva",
+            "description" : "Encaminha requisições",
             "destinationId" : "17",
-            "id" : "51",
-            "sourceId" : "13",
+            "id" : "67",
+            "sourceId" : "12",
             "tags" : "Relationship"
           }, {
-            "description" : "Protege operações autenticadas",
-            "destinationId" : "14",
-            "id" : "54",
-            "sourceId" : "13",
+            "description" : "Protege rotas autenticadas",
+            "destinationId" : "13",
+            "id" : "68",
+            "sourceId" : "12",
             "tags" : "Relationship"
           } ],
           "tags" : "Element,Component",
-          "technology" : "Express Router"
+          "technology" : "backend/src/adapters/http/routes.ts",
+          "url" : "http://localhost:8080/workspace/1/diagrams#C4-codigo"
         }, {
-          "description" : "Valida o bearer token e injeta o identificador e o tipo do usuário na requisição.",
+          "description" : "Valida tokens usando o serviço de tokens e protege rotas.",
           "documentation" : { },
-          "group" : "Adaptadores de entrada",
-          "id" : "14",
-          "name" : "Autenticação JWT",
+          "group" : "Adaptadores de entrada — HTTP",
+          "id" : "13",
+          "name" : "Autenticação",
           "properties" : {
             "structurizr.dsl.identifier" : "authMiddleware"
           },
+          "relationships" : [ {
+            "description" : "Usa o contrato de tokens",
+            "destinationId" : "21",
+            "id" : "86",
+            "sourceId" : "13",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Sinaliza erros de autenticação",
+            "destinationId" : "23",
+            "id" : "87",
+            "sourceId" : "13",
+            "tags" : "Relationship"
+          } ],
           "tags" : "Element,Component",
-          "technology" : "src/middlewares/auth.js"
+          "technology" : "backend/src/adapters/http/auth.ts",
+          "url" : "http://localhost:8080/workspace/1/diagrams#C4-codigo"
         }, {
-          "description" : "Traduz requisições e respostas HTTP para operações de usuário.",
+          "description" : "Extrai da requisição o usuário autenticado e seu perfil.",
           "documentation" : { },
-          "group" : "Adaptadores de entrada",
+          "group" : "Adaptadores de entrada — HTTP",
+          "id" : "14",
+          "name" : "Usuário autenticado",
+          "properties" : {
+            "structurizr.dsl.identifier" : "authenticatedUser"
+          },
+          "relationships" : [ {
+            "description" : "Usa tipos de domínio",
+            "destinationId" : "22",
+            "id" : "88",
+            "sourceId" : "14",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "backend/src/adapters/http/authenticatedUser.ts",
+          "url" : "http://localhost:8080/workspace/1/diagrams#C4-codigo"
+        }, {
+          "description" : "Adapta requisições e respostas HTTP aos casos de uso de usuários.",
+          "documentation" : { },
+          "group" : "Adaptadores de entrada — HTTP",
           "id" : "15",
           "name" : "Controller de usuários",
           "properties" : {
             "structurizr.dsl.identifier" : "usuarioController"
           },
           "relationships" : [ {
+            "description" : "Obtém o usuário autenticado",
+            "destinationId" : "14",
+            "id" : "69",
+            "sourceId" : "15",
+            "tags" : "Relationship"
+          }, {
             "description" : "Executa casos de uso",
-            "destinationId" : "20",
-            "id" : "55",
+            "destinationId" : "18",
+            "id" : "72",
             "sourceId" : "15",
             "tags" : "Relationship"
           } ],
           "tags" : "Element,Component",
-          "technology" : "src/controllers/usuarioController.js"
+          "technology" : "backend/src/adapters/http/controllers/usuarioController.ts",
+          "url" : "http://localhost:8080/workspace/1/diagrams#C4-codigo"
         }, {
-          "description" : "Traduz requisições e respostas HTTP para operações de sala.",
+          "description" : "Adapta requisições e respostas HTTP aos casos de uso de salas.",
           "documentation" : { },
-          "group" : "Adaptadores de entrada",
+          "group" : "Adaptadores de entrada — HTTP",
           "id" : "16",
           "name" : "Controller de salas",
           "properties" : {
             "structurizr.dsl.identifier" : "salaController"
           },
           "relationships" : [ {
+            "description" : "Obtém o usuário autenticado",
+            "destinationId" : "14",
+            "id" : "70",
+            "sourceId" : "16",
+            "tags" : "Relationship"
+          }, {
             "description" : "Executa casos de uso",
-            "destinationId" : "21",
-            "id" : "56",
+            "destinationId" : "19",
+            "id" : "73",
             "sourceId" : "16",
             "tags" : "Relationship"
           } ],
           "tags" : "Element,Component",
-          "technology" : "src/controllers/salaController.js"
+          "technology" : "backend/src/adapters/http/controllers/salaController.ts",
+          "url" : "http://localhost:8080/workspace/1/diagrams#C4-codigo"
         }, {
-          "description" : "Traduz requisições e respostas HTTP para operações de reserva.",
+          "description" : "Adapta requisições e respostas HTTP aos casos de uso de reservas.",
           "documentation" : { },
-          "group" : "Adaptadores de entrada",
+          "group" : "Adaptadores de entrada — HTTP",
           "id" : "17",
           "name" : "Controller de reservas",
           "properties" : {
             "structurizr.dsl.identifier" : "reservaController"
           },
           "relationships" : [ {
+            "description" : "Obtém o usuário autenticado",
+            "destinationId" : "14",
+            "id" : "71",
+            "sourceId" : "17",
+            "tags" : "Relationship"
+          }, {
             "description" : "Executa casos de uso",
-            "destinationId" : "22",
-            "id" : "57",
+            "destinationId" : "20",
+            "id" : "74",
             "sourceId" : "17",
             "tags" : "Relationship"
           } ],
           "tags" : "Element,Component",
-          "technology" : "src/controllers/reservaController.js"
+          "technology" : "backend/src/adapters/http/controllers/reservaController.ts",
+          "url" : "http://localhost:8080/workspace/1/diagrams#C4-codigo"
         }, {
-          "description" : "Publica o contrato OpenAPI e a interface Swagger UI.",
+          "description" : "Coordena cadastro, login, perfil e recuperação de senha.",
           "documentation" : { },
-          "group" : "Adaptadores de entrada",
+          "group" : "Aplicação — casos de uso e portas",
           "id" : "18",
-          "name" : "Documentação da API",
-          "properties" : {
-            "structurizr.dsl.identifier" : "docsApi"
-          },
-          "tags" : "Element,Component",
-          "technology" : "swagger.yaml, swagger-ui-express"
-        }, {
-          "description" : "Entrega imagens estáticas das salas e dos espaços.",
-          "documentation" : { },
-          "group" : "Adaptadores de entrada",
-          "id" : "19",
-          "name" : "Arquivos públicos",
-          "properties" : {
-            "structurizr.dsl.identifier" : "arquivosPublicos"
-          },
-          "tags" : "Element,Component",
-          "technology" : "Diretório public/"
-        }, {
-          "description" : "Valida cadastro e perfil, verifica credenciais e coordena a emissão de JWT.",
-          "documentation" : { },
-          "group" : "Aplicação e regras de negócio",
-          "id" : "20",
           "name" : "Casos de uso de usuários",
           "properties" : {
-            "structurizr.dsl.identifier" : "usuarioService"
+            "structurizr.dsl.identifier" : "usuarioUseCases"
           },
           "relationships" : [ {
-            "description" : "Consulta e persiste usuários",
+            "description" : "Usa contratos",
+            "destinationId" : "21",
+            "id" : "75",
+            "sourceId" : "18",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Usa modelos",
+            "destinationId" : "22",
+            "id" : "78",
+            "sourceId" : "18",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Sinaliza erros de negócio",
             "destinationId" : "23",
-            "id" : "58",
+            "id" : "81",
+            "sourceId" : "18",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "backend/src/application/use-cases/usuarioUseCases.ts",
+          "url" : "http://localhost:8080/workspace/1/diagrams#C4-codigo"
+        }, {
+          "description" : "Coordena criação, consulta, atualização e exclusão de salas.",
+          "documentation" : { },
+          "group" : "Aplicação — casos de uso e portas",
+          "id" : "19",
+          "name" : "Casos de uso de salas",
+          "properties" : {
+            "structurizr.dsl.identifier" : "salaUseCases"
+          },
+          "relationships" : [ {
+            "description" : "Usa contratos",
+            "destinationId" : "21",
+            "id" : "76",
+            "sourceId" : "19",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Usa modelos",
+            "destinationId" : "22",
+            "id" : "79",
+            "sourceId" : "19",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Sinaliza erros de negócio",
+            "destinationId" : "23",
+            "id" : "82",
+            "sourceId" : "19",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "backend/src/application/use-cases/salaUseCases.ts",
+          "url" : "http://localhost:8080/workspace/1/diagrams#C4-codigo"
+        }, {
+          "description" : "Coordena horários, criação, consulta e cancelamento de reservas.",
+          "documentation" : { },
+          "group" : "Aplicação — casos de uso e portas",
+          "id" : "20",
+          "name" : "Casos de uso de reservas",
+          "properties" : {
+            "structurizr.dsl.identifier" : "reservaUseCases"
+          },
+          "relationships" : [ {
+            "description" : "Usa contratos",
+            "destinationId" : "21",
+            "id" : "77",
+            "sourceId" : "20",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Usa modelos",
+            "destinationId" : "22",
+            "id" : "80",
+            "sourceId" : "20",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Sinaliza erros de negócio",
+            "destinationId" : "23",
+            "id" : "83",
+            "sourceId" : "20",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Aplica regras de reserva",
+            "destinationId" : "24",
+            "id" : "84",
             "sourceId" : "20",
             "tags" : "Relationship"
           } ],
           "tags" : "Element,Component",
-          "technology" : "src/services/usuarioService.js"
+          "technology" : "backend/src/application/use-cases/reservaUseCases.ts",
+          "url" : "http://localhost:8080/workspace/1/diagrams#C4-codigo"
         }, {
-          "description" : "Aplica regras de cadastro, consulta, atualização e exclusão de salas.",
+          "description" : "Define contratos para repositórios, segurança, e-mail e relógio.",
           "documentation" : { },
-          "group" : "Aplicação e regras de negócio",
+          "group" : "Aplicação — casos de uso e portas",
           "id" : "21",
-          "name" : "Casos de uso de salas",
+          "name" : "Portas da aplicação",
           "properties" : {
-            "structurizr.dsl.identifier" : "salaService"
+            "structurizr.dsl.identifier" : "ports"
           },
           "relationships" : [ {
-            "description" : "Consulta e persiste salas",
-            "destinationId" : "24",
-            "id" : "59",
+            "description" : "Usa tipos de domínio",
+            "destinationId" : "22",
+            "id" : "85",
             "sourceId" : "21",
             "tags" : "Relationship"
           } ],
           "tags" : "Element,Component",
-          "technology" : "src/services/salaService.js"
+          "technology" : "backend/src/application/ports.ts",
+          "url" : "http://localhost:8080/workspace/1/diagrams#C4-codigo"
         }, {
-          "description" : "Aplica regras de disponibilidade, conflito de horário, autorização e cancelamento.",
+          "description" : "Define tipos e modelos usados pelas regras e casos de uso.",
           "documentation" : { },
-          "group" : "Aplicação e regras de negócio",
+          "group" : "Domínio",
           "id" : "22",
-          "name" : "Casos de uso de reservas",
+          "name" : "Modelos de domínio",
           "properties" : {
-            "structurizr.dsl.identifier" : "reservaService"
+            "structurizr.dsl.identifier" : "domainModels"
           },
-          "relationships" : [ {
-            "description" : "Consulta sala e valor por hora",
-            "destinationId" : "24",
-            "id" : "60",
-            "sourceId" : "22",
-            "tags" : "Relationship"
-          }, {
-            "description" : "Consulta e persiste reservas",
-            "destinationId" : "25",
-            "id" : "61",
-            "sourceId" : "22",
-            "tags" : "Relationship"
-          } ],
           "tags" : "Element,Component",
-          "technology" : "src/services/reservaService.js"
+          "technology" : "backend/src/domain/models.ts",
+          "url" : "http://localhost:8080/workspace/1/diagrams#C4-codigo"
         }, {
-          "description" : "Persiste contas, valida unicidade de e-mail e cria o administrador inicial.",
+          "description" : "Representa erros de negócio tratados pelos adaptadores.",
           "documentation" : { },
-          "group" : "Adaptadores de saída e persistência",
+          "group" : "Domínio",
           "id" : "23",
+          "name" : "Erros de domínio",
+          "properties" : {
+            "structurizr.dsl.identifier" : "domainError"
+          },
+          "tags" : "Element,Component",
+          "technology" : "backend/src/domain/DomainError.ts",
+          "url" : "http://localhost:8080/workspace/1/diagrams#C4-codigo"
+        }, {
+          "description" : "Valida datas, horários de funcionamento e se a reserva é futura.",
+          "documentation" : { },
+          "group" : "Domínio",
+          "id" : "24",
+          "name" : "Regras de reserva",
+          "properties" : {
+            "structurizr.dsl.identifier" : "reservationRules"
+          },
+          "tags" : "Element,Component",
+          "technology" : "backend/src/domain/reservaRules.ts",
+          "url" : "http://localhost:8080/workspace/1/diagrams#C4-codigo"
+        }, {
+          "description" : "Implementa a persistência de usuários em SQLite.",
+          "documentation" : { },
+          "group" : "Adaptadores de saída — infraestrutura",
+          "id" : "25",
           "name" : "Repositório de usuários",
           "properties" : {
             "structurizr.dsl.identifier" : "usuarioRepository"
           },
           "relationships" : [ {
+            "description" : "Implementa o contrato",
+            "destinationId" : "21",
+            "id" : "89",
+            "sourceId" : "25",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Usa modelos",
+            "destinationId" : "22",
+            "id" : "92",
+            "sourceId" : "25",
+            "tags" : "Relationship"
+          }, {
             "description" : "Executa consultas SQL",
-            "destinationId" : "26",
-            "id" : "62",
-            "sourceId" : "23",
+            "destinationId" : "28",
+            "id" : "95",
+            "sourceId" : "25",
             "tags" : "Relationship"
           } ],
           "tags" : "Element,Component",
-          "technology" : "src/repositories/usuarioRepository.js"
+          "technology" : "backend/src/infrastructure/database/usuarioRepository.ts",
+          "url" : "http://localhost:8080/workspace/1/diagrams#C4-codigo"
         }, {
-          "description" : "Persiste e consulta salas e verifica reservas futuras.",
+          "description" : "Implementa a persistência de salas em SQLite.",
           "documentation" : { },
-          "group" : "Adaptadores de saída e persistência",
-          "id" : "24",
+          "group" : "Adaptadores de saída — infraestrutura",
+          "id" : "26",
           "name" : "Repositório de salas",
           "properties" : {
             "structurizr.dsl.identifier" : "salaRepository"
           },
           "relationships" : [ {
+            "description" : "Implementa o contrato",
+            "destinationId" : "21",
+            "id" : "90",
+            "sourceId" : "26",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Usa modelos",
+            "destinationId" : "22",
+            "id" : "93",
+            "sourceId" : "26",
+            "tags" : "Relationship"
+          }, {
             "description" : "Executa consultas SQL",
-            "destinationId" : "26",
-            "id" : "63",
-            "sourceId" : "24",
+            "destinationId" : "28",
+            "id" : "96",
+            "sourceId" : "26",
             "tags" : "Relationship"
           } ],
           "tags" : "Element,Component",
-          "technology" : "src/repositories/salaRepository.js"
+          "technology" : "backend/src/infrastructure/database/salaRepository.ts",
+          "url" : "http://localhost:8080/workspace/1/diagrams#C4-codigo"
         }, {
-          "description" : "Persiste reservas e consulta reservas por sala, data e usuário.",
+          "description" : "Implementa a persistência e consulta de reservas em SQLite.",
           "documentation" : { },
-          "group" : "Adaptadores de saída e persistência",
-          "id" : "25",
+          "group" : "Adaptadores de saída — infraestrutura",
+          "id" : "27",
           "name" : "Repositório de reservas",
           "properties" : {
             "structurizr.dsl.identifier" : "reservaRepository"
           },
           "relationships" : [ {
+            "description" : "Implementa o contrato",
+            "destinationId" : "21",
+            "id" : "91",
+            "sourceId" : "27",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Usa modelos",
+            "destinationId" : "22",
+            "id" : "94",
+            "sourceId" : "27",
+            "tags" : "Relationship"
+          }, {
             "description" : "Executa consultas SQL",
-            "destinationId" : "26",
-            "id" : "64",
-            "sourceId" : "25",
+            "destinationId" : "28",
+            "id" : "97",
+            "sourceId" : "27",
             "tags" : "Relationship"
           } ],
           "tags" : "Element,Component",
-          "technology" : "src/repositories/reservaRepository.js"
+          "technology" : "backend/src/infrastructure/database/reservaRepository.ts",
+          "url" : "http://localhost:8080/workspace/1/diagrams#C4-codigo"
         }, {
-          "description" : "Abre database.db e fornece a conexão usada pelos repositórios.",
+          "description" : "Abre a conexão SQLite e inicializa os schemas.",
           "documentation" : { },
-          "group" : "Adaptadores de saída e persistência",
-          "id" : "26",
-          "name" : "Conexão SQLite",
+          "group" : "Adaptadores de saída — infraestrutura",
+          "id" : "28",
+          "name" : "Banco de dados",
           "properties" : {
             "structurizr.dsl.identifier" : "databaseAdapter"
           },
           "relationships" : [ {
+            "description" : "Inicializa",
+            "destinationId" : "29",
+            "id" : "98",
+            "sourceId" : "28",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Inicializa",
+            "destinationId" : "30",
+            "id" : "99",
+            "sourceId" : "28",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Inicializa",
+            "destinationId" : "31",
+            "id" : "100",
+            "sourceId" : "28",
+            "tags" : "Relationship"
+          }, {
             "description" : "Lê e grava",
-            "destinationId" : "27",
-            "id" : "65",
-            "sourceId" : "26",
+            "destinationId" : "34",
+            "id" : "104",
+            "sourceId" : "28",
             "tags" : "Relationship",
             "technology" : "SQLite"
           } ],
           "tags" : "Element,Component",
-          "technology" : "src/repositories/database.js, better-sqlite3"
+          "technology" : "backend/src/infrastructure/database/database.ts",
+          "url" : "http://localhost:8080/workspace/1/diagrams#C4-codigo"
+        }, {
+          "description" : "Inicializa a tabela de usuários.",
+          "documentation" : { },
+          "group" : "Adaptadores de saída — infraestrutura",
+          "id" : "29",
+          "name" : "Schema de usuários",
+          "properties" : {
+            "structurizr.dsl.identifier" : "usuarioSchema"
+          },
+          "tags" : "Element,Component",
+          "technology" : "backend/src/infrastructure/database/usuarioSchema.ts",
+          "url" : "http://localhost:8080/workspace/1/diagrams#C4-codigo"
+        }, {
+          "description" : "Inicializa a tabela de salas.",
+          "documentation" : { },
+          "group" : "Adaptadores de saída — infraestrutura",
+          "id" : "30",
+          "name" : "Schema de salas",
+          "properties" : {
+            "structurizr.dsl.identifier" : "salaSchema"
+          },
+          "tags" : "Element,Component",
+          "technology" : "backend/src/infrastructure/database/salaSchema.ts",
+          "url" : "http://localhost:8080/workspace/1/diagrams#C4-codigo"
+        }, {
+          "description" : "Inicializa a tabela de reservas.",
+          "documentation" : { },
+          "group" : "Adaptadores de saída — infraestrutura",
+          "id" : "31",
+          "name" : "Schema de reservas",
+          "properties" : {
+            "structurizr.dsl.identifier" : "reservaSchema"
+          },
+          "tags" : "Element,Component",
+          "technology" : "backend/src/infrastructure/database/reservaSchema.ts",
+          "url" : "http://localhost:8080/workspace/1/diagrams#C4-codigo"
+        }, {
+          "description" : "Implementa hashing de senhas e emissão/validação de tokens.",
+          "documentation" : { },
+          "group" : "Adaptadores de saída — infraestrutura",
+          "id" : "32",
+          "name" : "Segurança",
+          "properties" : {
+            "structurizr.dsl.identifier" : "security"
+          },
+          "relationships" : [ {
+            "description" : "Implementa contratos de segurança",
+            "destinationId" : "21",
+            "id" : "101",
+            "sourceId" : "32",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Usa tipos de domínio",
+            "destinationId" : "22",
+            "id" : "102",
+            "sourceId" : "32",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "backend/src/infrastructure/security.ts",
+          "url" : "http://localhost:8080/workspace/1/diagrams#C4-codigo"
+        }, {
+          "description" : "Implementa o envio de mensagens por SMTP.",
+          "documentation" : { },
+          "group" : "Adaptadores de saída — infraestrutura",
+          "id" : "33",
+          "name" : "Envio de e-mail",
+          "properties" : {
+            "structurizr.dsl.identifier" : "emailSender"
+          },
+          "relationships" : [ {
+            "description" : "Implementa o contrato de e-mail",
+            "destinationId" : "21",
+            "id" : "103",
+            "sourceId" : "33",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "backend/src/infrastructure/email.ts",
+          "url" : "http://localhost:8080/workspace/1/diagrams#C4-codigo"
         } ],
         "description" : "Fornece a lógica de negócios de reservas e autenticação via API JSON/HTTPS, serve imagens estáticas (/public) e documentação Swagger (/docs).",
         "documentation" : { },
@@ -794,21 +794,21 @@
         "relationships" : [ {
           "description" : "Realiza upload e obtém URLs de imagens em",
           "destinationId" : "3",
-          "id" : "35",
+          "id" : "42",
           "sourceId" : "7",
           "tags" : "Relationship",
           "technology" : "HTTPS / API"
         }, {
           "description" : "Dispara e-mails transacionais via",
           "destinationId" : "4",
-          "id" : "36",
+          "id" : "43",
           "sourceId" : "7",
           "tags" : "Relationship",
           "technology" : "SMTP / API"
         }, {
           "description" : "Lê e grava usuários, salas e reservas em",
-          "destinationId" : "27",
-          "id" : "38",
+          "destinationId" : "34",
+          "id" : "45",
           "sourceId" : "7",
           "tags" : "Relationship",
           "technology" : "SQL (better-sqlite3)"
@@ -818,7 +818,7 @@
       }, {
         "description" : "Armazena usuários, salas e reservas",
         "documentation" : { },
-        "id" : "27",
+        "id" : "34",
         "name" : "Database",
         "properties" : {
           "structurizr.dsl.identifier" : "banco"
@@ -836,15 +836,15 @@
       "relationships" : [ {
         "description" : "Baixa/carrega imagens diretamente de",
         "destinationId" : "3",
-        "id" : "34",
-        "linkedRelationshipId" : "33",
+        "id" : "41",
+        "linkedRelationshipId" : "40",
         "sourceId" : "5",
         "technology" : "HTTPS"
       }, {
         "description" : "Dispara e-mails transacionais via",
         "destinationId" : "4",
-        "id" : "37",
-        "linkedRelationshipId" : "36",
+        "id" : "44",
+        "linkedRelationshipId" : "43",
         "sourceId" : "5",
         "technology" : "SMTP / API"
       } ],
@@ -853,8 +853,7 @@
   },
   "name" : "Coworking Monte Horebe",
   "properties" : {
-    "structurizr.inspection.error" : "47",
-    "structurizr.dsl" : "d29ya3NwYWNlICJDb3dvcmtpbmcgTW9udGUgSG9yZWJlIiAiQXJxdWl0ZXR1cmEgQzQgZGEgQVBJIGRlIHJlc2VydmFzLCBvcmdhbml6YWRhIGVtIGNhbWFkYXMgZGUgQ2xlYW4gQXJjaGl0ZWN0dXJlIGNvbmZvcm1lIG8gY8OzZGlnbyBleGlzdGVudGUuIiB7CgogICAgbW9kZWwgewogICAgICAgIGNsaWVudGUgPSBwZXJzb24gIkNsaWVudGUiICJDb25zdWx0YSBzYWxhcywgaG9yw6FyaW9zIGUgZmF6L2NhbmNlbGEgcmVzZXJ2YXMiIHsKICAgICAgICAgICAgdGFncyAiQ2xpZW50ZSIKICAgICAgICB9CgogICAgICAgIGFkbWluaXN0cmFkb3IgPSBwZXJzb24gIkFkbWluaXN0cmFkb3IiICJHZXJlbmNpYSBzYWxhcyBlIGFjb21wYW5oYSByZXNlcnZhcyIgewogICAgICAgICAgICB0YWdzICJBZG1pbmlzdHJhZG9yIgogICAgICAgIH0KCiAgICAgICAgbWlkaWEgPSBzb2Z0d2FyZVN5c3RlbSAiQXJtYXplbmFtZW50byBkZSBNw61kaWEiICJBcm1hemVuYSBpbWFnZW5zIHBlc2FkYXMgZGUgcGVyZmlsLCBmb3RvcyBkYXMgc2FsYXMgZSBhbmV4b3MgZW52aWFkb3MgcGVsb3MgdXN1w6FyaW9zIiB7CiAgICAgICAgICAgIHRhZ3MgIkV4dGVybm8iCiAgICAgICAgfQoKICAgICAgICBlbWFpbCA9IHNvZnR3YXJlU3lzdGVtICJTaXN0ZW1hIGRlIEUtbWFpbCIgIlNlcnZpw6dvIGV4dGVybm8gcGFyYSBlbnZpbyBkZSBjb25maXJtYcOnw7VlcywgbGVtYnJldGVzIGUgY2FuY2VsYW1lbnRvcyBkZSByZXNlcnZhcy4iIHsKICAgICAgICAgICAgdGFncyAiRXh0ZXJubyIKICAgICAgICB9CgogICAgICAgIGNvd29ya2luZyA9IHNvZnR3YXJlU3lzdGVtICJNSCBDb3dvcmtpbmciICJQbGF0YWZvcm1hIGRlIHJlc2VydmFzIGRlIHNhbGFzIGUgZXNwYcOnb3MgZGUgY293b3JraW5nLiIgewogICAgICAgICAgICBhcHAgPSBjb250YWluZXIgIkFwcCBNb2JpbGUgKEZyb250RW5kKSIgIkZvcm5lY2UgdG9kYXMgYXMgZnVuY2lvbmFsaWRhZGVzIGRlIGNvbnN1bHRhLCByZXNlcnZhIGRlIHNhbGFzIGUgZ2VzdMOjbyBhZG1pbmlzdHJhdGl2YSB2aWEgZGlzcG9zaXRpdm9zIG3Ds3ZlaXMuIiAiUmVhY3QgTmF0aXZlIC8gVHlwZVNjcmlwdCIKCiAgICAgICAgICAgIGFwaSA9IGNvbnRhaW5lciAiQVBJIChCYWNrZW5kKSIgIkZvcm5lY2UgYSBsw7NnaWNhIGRlIG5lZ8OzY2lvcyBkZSByZXNlcnZhcyBlIGF1dGVudGljYcOnw6NvIHZpYSBBUEkgSlNPTi9IVFRQUywgc2VydmUgaW1hZ2VucyBlc3TDoXRpY2FzICgvcHVibGljKSBlIGRvY3VtZW50YcOnw6NvIFN3YWdnZXIgKC9kb2NzKS4iICJOb2RlLmpzLCBFeHByZXNzIDUsIEphdmFTY3JpcHQsIGJjcnlwdCIgewogICAgICAgICAgICAgICAgZ3JvdXAgIkFkYXB0YWRvcmVzIGRlIGVudHJhZGEiIHsKICAgICAgICAgICAgICAgICAgICBib290c3RyYXAgPSBjb21wb25lbnQgIkluaWNpYWxpemHDp8OjbyBkbyBzZXJ2aWRvciIgIkFicmUgbyBzZXJ2aWRvciBIVFRQIG5hIHBvcnRhIDMwMDAuIiAic3JjL2FwcC9zZXJ2ZXIuanMiCiAgICAgICAgICAgICAgICAgICAgaHR0cEFwcCA9IGNvbXBvbmVudCAiQXBsaWNhw6fDo28gSFRUUCIgIkNvbmZpZ3VyYSBKU09OLCBhcnF1aXZvcyBww7pibGljb3MsIGRvY3VtZW50YcOnw6NvIFN3YWdnZXIgZSB0cmF0YW1lbnRvIGRlIGVycm9zLiIgInNyYy9hcHAvQXBwLmpzIgogICAgICAgICAgICAgICAgICAgIHJvdGFzID0gY29tcG9uZW50ICJBZ3JlZ2Fkb3IgZGUgcm90YXMiICJSZWdpc3RyYSBvcyBtw7NkdWxvcyBkZSByb3RhcyBkZSB1c3XDoXJpb3MsIHNhbGFzIGUgcmVzZXJ2YXMuIiAic3JjL3JvdXRlcy9pbmRleC5qcyIKICAgICAgICAgICAgICAgICAgICB1c3VhcmlvUm91dGVzID0gY29tcG9uZW50ICJSb3RhcyBkZSB1c3XDoXJpb3MiICJFeHDDtWUgY2FkYXN0cm8sIGxvZ2luIGUgb3BlcmHDp8O1ZXMgZG8gcHLDs3ByaW8gcGVyZmlsLiIgIkV4cHJlc3MgUm91dGVyIgogICAgICAgICAgICAgICAgICAgIHNhbGFSb3V0ZXMgPSBjb21wb25lbnQgIlJvdGFzIGRlIHNhbGFzIiAiRXhww7VlIGNvbnN1bHRhIHDDumJsaWNhIGUgb3BlcmHDp8O1ZXMgYWRtaW5pc3RyYXRpdmFzIGRlIHNhbGFzLiIgIkV4cHJlc3MgUm91dGVyIgogICAgICAgICAgICAgICAgICAgIHJlc2VydmFSb3V0ZXMgPSBjb21wb25lbnQgIlJvdGFzIGRlIHJlc2VydmFzIiAiRXhww7VlIGNvbnN1bHRhIGRlIGhvcsOhcmlvcywgY3JpYcOnw6NvLCBsaXN0YWdlbSBlIGNhbmNlbGFtZW50by4iICJFeHByZXNzIFJvdXRlciIKICAgICAgICAgICAgICAgICAgICBhdXRoTWlkZGxld2FyZSA9IGNvbXBvbmVudCAiQXV0ZW50aWNhw6fDo28gSldUIiAiVmFsaWRhIG8gYmVhcmVyIHRva2VuIGUgaW5qZXRhIG8gaWRlbnRpZmljYWRvciBlIG8gdGlwbyBkbyB1c3XDoXJpbyBuYSByZXF1aXNpw6fDo28uIiAic3JjL21pZGRsZXdhcmVzL2F1dGguanMiCiAgICAgICAgICAgICAgICAgICAgdXN1YXJpb0NvbnRyb2xsZXIgPSBjb21wb25lbnQgIkNvbnRyb2xsZXIgZGUgdXN1w6FyaW9zIiAiVHJhZHV6IHJlcXVpc2nDp8O1ZXMgZSByZXNwb3N0YXMgSFRUUCBwYXJhIG9wZXJhw6fDtWVzIGRlIHVzdcOhcmlvLiIgInNyYy9jb250cm9sbGVycy91c3VhcmlvQ29udHJvbGxlci5qcyIKICAgICAgICAgICAgICAgICAgICBzYWxhQ29udHJvbGxlciA9IGNvbXBvbmVudCAiQ29udHJvbGxlciBkZSBzYWxhcyIgIlRyYWR1eiByZXF1aXNpw6fDtWVzIGUgcmVzcG9zdGFzIEhUVFAgcGFyYSBvcGVyYcOnw7VlcyBkZSBzYWxhLiIgInNyYy9jb250cm9sbGVycy9zYWxhQ29udHJvbGxlci5qcyIKICAgICAgICAgICAgICAgICAgICByZXNlcnZhQ29udHJvbGxlciA9IGNvbXBvbmVudCAiQ29udHJvbGxlciBkZSByZXNlcnZhcyIgIlRyYWR1eiByZXF1aXNpw6fDtWVzIGUgcmVzcG9zdGFzIEhUVFAgcGFyYSBvcGVyYcOnw7VlcyBkZSByZXNlcnZhLiIgInNyYy9jb250cm9sbGVycy9yZXNlcnZhQ29udHJvbGxlci5qcyIKICAgICAgICAgICAgICAgICAgICBkb2NzQXBpID0gY29tcG9uZW50ICJEb2N1bWVudGHDp8OjbyBkYSBBUEkiICJQdWJsaWNhIG8gY29udHJhdG8gT3BlbkFQSSBlIGEgaW50ZXJmYWNlIFN3YWdnZXIgVUkuIiAic3dhZ2dlci55YW1sLCBzd2FnZ2VyLXVpLWV4cHJlc3MiCiAgICAgICAgICAgICAgICAgICAgYXJxdWl2b3NQdWJsaWNvcyA9IGNvbXBvbmVudCAiQXJxdWl2b3MgcMO6YmxpY29zIiAiRW50cmVnYSBpbWFnZW5zIGVzdMOhdGljYXMgZGFzIHNhbGFzIGUgZG9zIGVzcGHDp29zLiIgIkRpcmV0w7NyaW8gcHVibGljLyIKICAgICAgICAgICAgICAgIH0KCiAgICAgICAgICAgICAgICBncm91cCAiQXBsaWNhw6fDo28gZSByZWdyYXMgZGUgbmVnw7NjaW8iIHsKICAgICAgICAgICAgICAgICAgICB1c3VhcmlvU2VydmljZSA9IGNvbXBvbmVudCAiQ2Fzb3MgZGUgdXNvIGRlIHVzdcOhcmlvcyIgIlZhbGlkYSBjYWRhc3RybyBlIHBlcmZpbCwgdmVyaWZpY2EgY3JlZGVuY2lhaXMgZSBjb29yZGVuYSBhIGVtaXNzw6NvIGRlIEpXVC4iICJzcmMvc2VydmljZXMvdXN1YXJpb1NlcnZpY2UuanMiCiAgICAgICAgICAgICAgICAgICAgc2FsYVNlcnZpY2UgPSBjb21wb25lbnQgIkNhc29zIGRlIHVzbyBkZSBzYWxhcyIgIkFwbGljYSByZWdyYXMgZGUgY2FkYXN0cm8sIGNvbnN1bHRhLCBhdHVhbGl6YcOnw6NvIGUgZXhjbHVzw6NvIGRlIHNhbGFzLiIgInNyYy9zZXJ2aWNlcy9zYWxhU2VydmljZS5qcyIKICAgICAgICAgICAgICAgICAgICByZXNlcnZhU2VydmljZSA9IGNvbXBvbmVudCAiQ2Fzb3MgZGUgdXNvIGRlIHJlc2VydmFzIiAiQXBsaWNhIHJlZ3JhcyBkZSBkaXNwb25pYmlsaWRhZGUsIGNvbmZsaXRvIGRlIGhvcsOhcmlvLCBhdXRvcml6YcOnw6NvIGUgY2FuY2VsYW1lbnRvLiIgInNyYy9zZXJ2aWNlcy9yZXNlcnZhU2VydmljZS5qcyIKICAgICAgICAgICAgICAgIH0KCiAgICAgICAgICAgICAgICBncm91cCAiQWRhcHRhZG9yZXMgZGUgc2HDrWRhIGUgcGVyc2lzdMOqbmNpYSIgewogICAgICAgICAgICAgICAgICAgIHVzdWFyaW9SZXBvc2l0b3J5ID0gY29tcG9uZW50ICJSZXBvc2l0w7NyaW8gZGUgdXN1w6FyaW9zIiAiUGVyc2lzdGUgY29udGFzLCB2YWxpZGEgdW5pY2lkYWRlIGRlIGUtbWFpbCBlIGNyaWEgbyBhZG1pbmlzdHJhZG9yIGluaWNpYWwuIiAic3JjL3JlcG9zaXRvcmllcy91c3VhcmlvUmVwb3NpdG9yeS5qcyIKICAgICAgICAgICAgICAgICAgICBzYWxhUmVwb3NpdG9yeSA9IGNvbXBvbmVudCAiUmVwb3NpdMOzcmlvIGRlIHNhbGFzIiAiUGVyc2lzdGUgZSBjb25zdWx0YSBzYWxhcyBlIHZlcmlmaWNhIHJlc2VydmFzIGZ1dHVyYXMuIiAic3JjL3JlcG9zaXRvcmllcy9zYWxhUmVwb3NpdG9yeS5qcyIKICAgICAgICAgICAgICAgICAgICByZXNlcnZhUmVwb3NpdG9yeSA9IGNvbXBvbmVudCAiUmVwb3NpdMOzcmlvIGRlIHJlc2VydmFzIiAiUGVyc2lzdGUgcmVzZXJ2YXMgZSBjb25zdWx0YSByZXNlcnZhcyBwb3Igc2FsYSwgZGF0YSBlIHVzdcOhcmlvLiIgInNyYy9yZXBvc2l0b3JpZXMvcmVzZXJ2YVJlcG9zaXRvcnkuanMiCiAgICAgICAgICAgICAgICAgICAgZGF0YWJhc2VBZGFwdGVyID0gY29tcG9uZW50ICJDb25leMOjbyBTUUxpdGUiICJBYnJlIGRhdGFiYXNlLmRiIGUgZm9ybmVjZSBhIGNvbmV4w6NvIHVzYWRhIHBlbG9zIHJlcG9zaXTDs3Jpb3MuIiAic3JjL3JlcG9zaXRvcmllcy9kYXRhYmFzZS5qcywgYmV0dGVyLXNxbGl0ZTMiCiAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgIH0KCiAgICAgICAgICAgIGJhbmNvID0gY29udGFpbmVyICJEYXRhYmFzZSIgIkFybWF6ZW5hIHVzdcOhcmlvcywgc2FsYXMgZSByZXNlcnZhcyIgIlNRTGl0ZTMgKGRhdGFiYXNlLmRiKSIgewogICAgICAgICAgICAgICAgdGFncyAiRGF0YWJhc2UiCiAgICAgICAgICAgIH0KCiAgICAgICAgICAgIGFkbWluaXN0cmFkb3IgLT4gYXBwICJHZXJlbmNpYSBzYWxhcyBlIGFjb21wYW5oYSByZXNlcnZhcyB1c2FuZG8iICJIVFRQUyIKICAgICAgICAgICAgY2xpZW50ZSAtPiBhcHAgIkNvbnN1bHRhIHNhbGFzIGUgZmF6L2NhbmNlbGEgcmVzZXJ2YXMgdXNhbmRvIiAiSFRUUFMiCiAgICAgICAgICAgIGFwcCAtPiBhcGkgIkZheiBjaGFtYWRhcyBkZSBBUEkgcGFyYSIgIkpTT04gLyBIVFRQUyAvIEpXVCIKICAgICAgICAgICAgYXBwIC0+IG1pZGlhICJCYWl4YS9jYXJyZWdhIGltYWdlbnMgZGlyZXRhbWVudGUgZGUiICJIVFRQUyIKICAgICAgICAgICAgYXBpIC0+IG1pZGlhICJSZWFsaXphIHVwbG9hZCBlIG9idMOpbSBVUkxzIGRlIGltYWdlbnMgZW0iICJIVFRQUyAvIEFQSSIKICAgICAgICAgICAgYXBpIC0+IGVtYWlsICJEaXNwYXJhIGUtbWFpbHMgdHJhbnNhY2lvbmFpcyB2aWEiICJTTVRQIC8gQVBJIgogICAgICAgICAgICBhcGkgLT4gYmFuY28gIkzDqiBlIGdyYXZhIHVzdcOhcmlvcywgc2FsYXMgZSByZXNlcnZhcyBlbSIgIlNRTCAoYmV0dGVyLXNxbGl0ZTMpIgogICAgICAgICAgICBhcHAgLT4gdXN1YXJpb1JvdXRlcyAiQ2FkYXN0cm8sIGxvZ2luIGUgcGVyZmlsIiAiSlNPTi9IVFRQUyIKICAgICAgICAgICAgYXBwIC0+IHNhbGFSb3V0ZXMgIkNvbnN1bHRhIGUgYWRtaW5pc3RyYSBzYWxhcyIgIkpTT04vSFRUUFMiCiAgICAgICAgICAgIGFwcCAtPiByZXNlcnZhUm91dGVzICJDb25zdWx0YSBob3LDoXJpb3MsIGNyaWEgZSBjYW5jZWxhIHJlc2VydmFzIiAiSlNPTi9IVFRQUyIKCiAgICAgICAgICAgIGJvb3RzdHJhcCAtPiBodHRwQXBwICJJbmljaWEiCiAgICAgICAgICAgIGh0dHBBcHAgLT4gcm90YXMgIlJlZ2lzdHJhIGFzIHJvdGFzIgogICAgICAgICAgICBodHRwQXBwIC0+IGRvY3NBcGkgIkRpc3BvbmliaWxpemEgL2RvY3MgZSAvc3dhZ2dlci55YW1sIgogICAgICAgICAgICBodHRwQXBwIC0+IGFycXVpdm9zUHVibGljb3MgIlNlcnZlIC9wdWJsaWMiCiAgICAgICAgICAgIHJvdGFzIC0+IHVzdWFyaW9Sb3V0ZXMgIlJlZ2lzdHJhIgogICAgICAgICAgICByb3RhcyAtPiBzYWxhUm91dGVzICJSZWdpc3RyYSIKICAgICAgICAgICAgcm90YXMgLT4gcmVzZXJ2YVJvdXRlcyAiUmVnaXN0cmEiCiAgICAgICAgICAgIHVzdWFyaW9Sb3V0ZXMgLT4gdXN1YXJpb0NvbnRyb2xsZXIgIkVuY2FtaW5oYSBvcGVyYcOnw7VlcyBkZSB1c3XDoXJpbyIKICAgICAgICAgICAgc2FsYVJvdXRlcyAtPiBzYWxhQ29udHJvbGxlciAiRW5jYW1pbmhhIG9wZXJhw6fDtWVzIGRlIHNhbGEiCiAgICAgICAgICAgIHJlc2VydmFSb3V0ZXMgLT4gcmVzZXJ2YUNvbnRyb2xsZXIgIkVuY2FtaW5oYSBvcGVyYcOnw7VlcyBkZSByZXNlcnZhIgogICAgICAgICAgICBzYWxhUm91dGVzIC0+IGF1dGhNaWRkbGV3YXJlICJQcm90ZWdlIG9wZXJhw6fDtWVzIGFkbWluaXN0cmF0aXZhcyIKICAgICAgICAgICAgdXN1YXJpb1JvdXRlcyAtPiBhdXRoTWlkZGxld2FyZSAiUHJvdGVnZSBvcGVyYcOnw7VlcyBkbyBwZXJmaWwiCiAgICAgICAgICAgIHJlc2VydmFSb3V0ZXMgLT4gYXV0aE1pZGRsZXdhcmUgIlByb3RlZ2Ugb3BlcmHDp8O1ZXMgYXV0ZW50aWNhZGFzIgogICAgICAgICAgICB1c3VhcmlvQ29udHJvbGxlciAtPiB1c3VhcmlvU2VydmljZSAiRXhlY3V0YSBjYXNvcyBkZSB1c28iCiAgICAgICAgICAgIHNhbGFDb250cm9sbGVyIC0+IHNhbGFTZXJ2aWNlICJFeGVjdXRhIGNhc29zIGRlIHVzbyIKICAgICAgICAgICAgcmVzZXJ2YUNvbnRyb2xsZXIgLT4gcmVzZXJ2YVNlcnZpY2UgIkV4ZWN1dGEgY2Fzb3MgZGUgdXNvIgogICAgICAgICAgICB1c3VhcmlvU2VydmljZSAtPiB1c3VhcmlvUmVwb3NpdG9yeSAiQ29uc3VsdGEgZSBwZXJzaXN0ZSB1c3XDoXJpb3MiCiAgICAgICAgICAgIHNhbGFTZXJ2aWNlIC0+IHNhbGFSZXBvc2l0b3J5ICJDb25zdWx0YSBlIHBlcnNpc3RlIHNhbGFzIgogICAgICAgICAgICByZXNlcnZhU2VydmljZSAtPiBzYWxhUmVwb3NpdG9yeSAiQ29uc3VsdGEgc2FsYSBlIHZhbG9yIHBvciBob3JhIgogICAgICAgICAgICByZXNlcnZhU2VydmljZSAtPiByZXNlcnZhUmVwb3NpdG9yeSAiQ29uc3VsdGEgZSBwZXJzaXN0ZSByZXNlcnZhcyIKICAgICAgICAgICAgdXN1YXJpb1JlcG9zaXRvcnkgLT4gZGF0YWJhc2VBZGFwdGVyICJFeGVjdXRhIGNvbnN1bHRhcyBTUUwiCiAgICAgICAgICAgIHNhbGFSZXBvc2l0b3J5IC0+IGRhdGFiYXNlQWRhcHRlciAiRXhlY3V0YSBjb25zdWx0YXMgU1FMIgogICAgICAgICAgICByZXNlcnZhUmVwb3NpdG9yeSAtPiBkYXRhYmFzZUFkYXB0ZXIgIkV4ZWN1dGEgY29uc3VsdGFzIFNRTCIKICAgICAgICAgICAgZGF0YWJhc2VBZGFwdGVyIC0+IGJhbmNvICJMw6ogZSBncmF2YSIgIlNRTGl0ZSIKICAgICAgICB9CgogICAgICAgIGNvZGVTZXJ2ZXIgPSBlbGVtZW50ICJzcmMvYXBwL3NlcnZlci5qcyIgIk3Ds2R1bG8gSmF2YVNjcmlwdCIgIlBvbnRvIGRlIGVudHJhZGE7IGluaWNpYSBvIHNlcnZpZG9yIG5hIHBvcnRhIDMwMDAuIiAiQ29kZSIKICAgICAgICBjb2RlQXBwID0gZWxlbWVudCAic3JjL2FwcC9BcHAuanMiICJNw7NkdWxvIEphdmFTY3JpcHQiICJDb25maWd1cmEgbyBFeHByZXNzLCBTd2FnZ2VyIFVJLCBhcnF1aXZvcyBlc3TDoXRpY29zLCByb3RhcyBlIGVycm9zLiIgIkNvZGUiCiAgICAgICAgY29kZVJvdXRlcyA9IGVsZW1lbnQgInNyYy9yb3V0ZXMvaW5kZXguanMiICJNw7NkdWxvIEphdmFTY3JpcHQiICJBZ3JlZ2Egb3MgbcOzZHVsb3MgZGUgcm90YXMuIiAiQ29kZSIKICAgICAgICBjb2RlVXN1YXJpb1JvdXRlcyA9IGVsZW1lbnQgInNyYy9yb3V0ZXMvdXN1YXJpb1JvdXRlcy5qcyIgIk3Ds2R1bG8gSmF2YVNjcmlwdCIgIlJvdGFzIGRlIGNhZGFzdHJvLCBsb2dpbiBlIHBlcmZpbC4iICJDb2RlIgogICAgICAgIGNvZGVTYWxhUm91dGVzID0gZWxlbWVudCAic3JjL3JvdXRlcy9zYWxhUm91dGVzLmpzIiAiTcOzZHVsbyBKYXZhU2NyaXB0IiAiUm90YXMgZGUgY29uc3VsdGEgZSBhZG1pbmlzdHJhw6fDo28gZGUgc2FsYXMuIiAiQ29kZSIKICAgICAgICBjb2RlUmVzZXJ2YVJvdXRlcyA9IGVsZW1lbnQgInNyYy9yb3V0ZXMvcmVzZXJ2YVJvdXRlcy5qcyIgIk3Ds2R1bG8gSmF2YVNjcmlwdCIgIlJvdGFzIGRlIGhvcsOhcmlvcyBlIHJlc2VydmFzLiIgIkNvZGUiCiAgICAgICAgY29kZUF1dGggPSBlbGVtZW50ICJzcmMvbWlkZGxld2FyZXMvYXV0aC5qcyIgIk3Ds2R1bG8gSmF2YVNjcmlwdCIgIk1pZGRsZXdhcmUgZGUgYXV0ZW50aWNhw6fDo28gYmVhcmVyIEpXVC4iICJDb2RlIgogICAgICAgIGNvZGVVc3VhcmlvQ29udHJvbGxlciA9IGVsZW1lbnQgInNyYy9jb250cm9sbGVycy91c3VhcmlvQ29udHJvbGxlci5qcyIgIk3Ds2R1bG8gSmF2YVNjcmlwdCIgIkFkYXB0YWRvciBIVFRQIHBhcmEgb3BlcmHDp8O1ZXMgZGUgdXN1w6FyaW8uIiAiQ29kZSIKICAgICAgICBjb2RlU2FsYUNvbnRyb2xsZXIgPSBlbGVtZW50ICJzcmMvY29udHJvbGxlcnMvc2FsYUNvbnRyb2xsZXIuanMiICJNw7NkdWxvIEphdmFTY3JpcHQiICJBZGFwdGFkb3IgSFRUUCBwYXJhIG9wZXJhw6fDtWVzIGRlIHNhbGEuIiAiQ29kZSIKICAgICAgICBjb2RlUmVzZXJ2YUNvbnRyb2xsZXIgPSBlbGVtZW50ICJzcmMvY29udHJvbGxlcnMvcmVzZXJ2YUNvbnRyb2xsZXIuanMiICJNw7NkdWxvIEphdmFTY3JpcHQiICJBZGFwdGFkb3IgSFRUUCBwYXJhIG9wZXJhw6fDtWVzIGRlIHJlc2VydmEuIiAiQ29kZSIKICAgICAgICBjb2RlVXN1YXJpb1NlcnZpY2UgPSBlbGVtZW50ICJzcmMvc2VydmljZXMvdXN1YXJpb1NlcnZpY2UuanMiICJNw7NkdWxvIEphdmFTY3JpcHQiICJSZWdyYXMgZSBjYXNvcyBkZSB1c28gZGUgdXN1w6FyaW8uIiAiQ29kZSIKICAgICAgICBjb2RlU2FsYVNlcnZpY2UgPSBlbGVtZW50ICJzcmMvc2VydmljZXMvc2FsYVNlcnZpY2UuanMiICJNw7NkdWxvIEphdmFTY3JpcHQiICJSZWdyYXMgZSBjYXNvcyBkZSB1c28gZGUgc2FsYS4iICJDb2RlIgogICAgICAgIGNvZGVSZXNlcnZhU2VydmljZSA9IGVsZW1lbnQgInNyYy9zZXJ2aWNlcy9yZXNlcnZhU2VydmljZS5qcyIgIk3Ds2R1bG8gSmF2YVNjcmlwdCIgIlJlZ3JhcyBlIGNhc29zIGRlIHVzbyBkZSByZXNlcnZhLiIgIkNvZGUiCiAgICAgICAgY29kZVVzdWFyaW9SZXBvc2l0b3J5ID0gZWxlbWVudCAic3JjL3JlcG9zaXRvcmllcy91c3VhcmlvUmVwb3NpdG9yeS5qcyIgIk3Ds2R1bG8gSmF2YVNjcmlwdCIgIkFkYXB0YWRvciBkZSBwZXJzaXN0w6puY2lhIGRlIHVzdcOhcmlvLiIgIkNvZGUiCiAgICAgICAgY29kZVNhbGFSZXBvc2l0b3J5ID0gZWxlbWVudCAic3JjL3JlcG9zaXRvcmllcy9zYWxhUmVwb3NpdG9yeS5qcyIgIk3Ds2R1bG8gSmF2YVNjcmlwdCIgIkFkYXB0YWRvciBkZSBwZXJzaXN0w6puY2lhIGRlIHNhbGEuIiAiQ29kZSIKICAgICAgICBjb2RlUmVzZXJ2YVJlcG9zaXRvcnkgPSBlbGVtZW50ICJzcmMvcmVwb3NpdG9yaWVzL3Jlc2VydmFSZXBvc2l0b3J5LmpzIiAiTcOzZHVsbyBKYXZhU2NyaXB0IiAiQWRhcHRhZG9yIGRlIHBlcnNpc3TDqm5jaWEgZGUgcmVzZXJ2YS4iICJDb2RlIgogICAgICAgIGNvZGVEYXRhYmFzZSA9IGVsZW1lbnQgInNyYy9yZXBvc2l0b3JpZXMvZGF0YWJhc2UuanMiICJNw7NkdWxvIEphdmFTY3JpcHQiICJDb25leMOjbyBiZXR0ZXItc3FsaXRlMyBjb20gZGF0YWJhc2UuZGIuIiAiQ29kZSIKCiAgICAgICAgY29kZVNlcnZlciAtPiBjb2RlQXBwICJJbXBvcnRhIGEgYXBsaWNhw6fDo28iCiAgICAgICAgY29kZUFwcCAtPiBjb2RlUm91dGVzICJSZWdpc3RyYSBhcyByb3RhcyIKICAgICAgICBjb2RlUm91dGVzIC0+IGNvZGVVc3VhcmlvUm91dGVzICJBZ3JlZ2EiCiAgICAgICAgY29kZVJvdXRlcyAtPiBjb2RlU2FsYVJvdXRlcyAiQWdyZWdhIgogICAgICAgIGNvZGVSb3V0ZXMgLT4gY29kZVJlc2VydmFSb3V0ZXMgIkFncmVnYSIKICAgICAgICBjb2RlVXN1YXJpb1JvdXRlcyAtPiBjb2RlVXN1YXJpb0NvbnRyb2xsZXIgIkVuY2FtaW5oYSByZXF1aXNpw6fDtWVzIgogICAgICAgIGNvZGVTYWxhUm91dGVzIC0+IGNvZGVTYWxhQ29udHJvbGxlciAiRW5jYW1pbmhhIHJlcXVpc2nDp8O1ZXMiCiAgICAgICAgY29kZVJlc2VydmFSb3V0ZXMgLT4gY29kZVJlc2VydmFDb250cm9sbGVyICJFbmNhbWluaGEgcmVxdWlzacOnw7VlcyIKICAgICAgICBjb2RlVXN1YXJpb1JvdXRlcyAtPiBjb2RlQXV0aCAiUHJvdGVnZSBvcGVyYcOnw7VlcyBkZSBwZXJmaWwiCiAgICAgICAgY29kZVNhbGFSb3V0ZXMgLT4gY29kZUF1dGggIlByb3RlZ2Ugb3BlcmHDp8O1ZXMgYWRtaW5pc3RyYXRpdmFzIgogICAgICAgIGNvZGVSZXNlcnZhUm91dGVzIC0+IGNvZGVBdXRoICJQcm90ZWdlIG9wZXJhw6fDtWVzIGF1dGVudGljYWRhcyIKICAgICAgICBjb2RlVXN1YXJpb0NvbnRyb2xsZXIgLT4gY29kZVVzdWFyaW9TZXJ2aWNlICJJbnZvY2EiCiAgICAgICAgY29kZVNhbGFDb250cm9sbGVyIC0+IGNvZGVTYWxhU2VydmljZSAiSW52b2NhIgogICAgICAgIGNvZGVSZXNlcnZhQ29udHJvbGxlciAtPiBjb2RlUmVzZXJ2YVNlcnZpY2UgIkludm9jYSIKICAgICAgICBjb2RlVXN1YXJpb1NlcnZpY2UgLT4gY29kZVVzdWFyaW9SZXBvc2l0b3J5ICJVc2EiCiAgICAgICAgY29kZVNhbGFTZXJ2aWNlIC0+IGNvZGVTYWxhUmVwb3NpdG9yeSAiVXNhIgogICAgICAgIGNvZGVSZXNlcnZhU2VydmljZSAtPiBjb2RlU2FsYVJlcG9zaXRvcnkgIkNvbnN1bHRhIHNhbGEiCiAgICAgICAgY29kZVJlc2VydmFTZXJ2aWNlIC0+IGNvZGVSZXNlcnZhUmVwb3NpdG9yeSAiQ29uc3VsdGEgZSBwZXJzaXN0ZSIKICAgICAgICBjb2RlVXN1YXJpb1JlcG9zaXRvcnkgLT4gY29kZURhdGFiYXNlICJVc2EgYSBjb25leMOjbyIKICAgICAgICBjb2RlU2FsYVJlcG9zaXRvcnkgLT4gY29kZURhdGFiYXNlICJVc2EgYSBjb25leMOjbyIKICAgICAgICBjb2RlUmVzZXJ2YVJlcG9zaXRvcnkgLT4gY29kZURhdGFiYXNlICJVc2EgYSBjb25leMOjbyIKICAgIH0KCiAgICB2aWV3cyB7CiAgICAgICAgc3lzdGVtQ29udGV4dCBjb3dvcmtpbmcgIkMxLWNvbnRleHRvIiB7CiAgICAgICAgICAgIHRpdGxlICJDMSDigJQgQ29udGV4dG8gZG8gc2lzdGVtYSIKICAgICAgICAgICAgaW5jbHVkZSAqCiAgICAgICAgICAgIGF1dG9MYXlvdXQgbHIKICAgICAgICB9CgogICAgICAgIGNvbnRhaW5lciBjb3dvcmtpbmcgIkMyLWNvbnRhaW5lcnMiIHsKICAgICAgICAgICAgdGl0bGUgIkMyIOKAlCBDb250YWluZXJzIgogICAgICAgICAgICBpbmNsdWRlICoKICAgICAgICAgICAgYXV0b0xheW91dCB0YgogICAgICAgIH0KCiAgICAgICAgY29tcG9uZW50IGFwaSAiQzMtY29tcG9uZW50ZXMiIHsKICAgICAgICAgICAgdGl0bGUgIkMzIOKAlCBDb21wb25lbnRlcyBkYSBBUEkgKENsZWFuIEFyY2hpdGVjdHVyZSkiCiAgICAgICAgICAgIGluY2x1ZGUgKgogICAgICAgICAgICBhdXRvTGF5b3V0IGxyIDI1MCAxODAKICAgICAgICB9CgogICAgICAgIGN1c3RvbSAiQzQtY29kaWdvIiB7CiAgICAgICAgICAgIHRpdGxlICJDNCDigJQgQ8OzZGlnbzogbcOzZHVsb3MgZSBkZXBlbmTDqm5jaWFzIgogICAgICAgICAgICBkZXNjcmlwdGlvbiAiTWFwYSBkb3MgYXJxdWl2b3MgSmF2YVNjcmlwdCBleGlzdGVudGVzLiBObyByZXBvc2l0w7NyaW8sIHJlZ3JhcyBkZSBuZWfDs2NpbyBlc3TDo28gbm9zIHNlcnZpY2VzOyBuw6NvIGjDoSBtw7NkdWxvcyBzZXBhcmFkb3MgZGUgZW50aWRhZGVzIG5lbSBpbnRlcmZhY2VzIGV4cGzDrWNpdGFzIGRlIHBvcnRhcy4iCiAgICAgICAgICAgIGluY2x1ZGUgY29kZVNlcnZlciBjb2RlQXBwIGNvZGVSb3V0ZXMgY29kZVVzdWFyaW9Sb3V0ZXMgY29kZVNhbGFSb3V0ZXMgY29kZVJlc2VydmFSb3V0ZXMgY29kZUF1dGggY29kZVVzdWFyaW9Db250cm9sbGVyIGNvZGVTYWxhQ29udHJvbGxlciBjb2RlUmVzZXJ2YUNvbnRyb2xsZXIgY29kZVVzdWFyaW9TZXJ2aWNlIGNvZGVTYWxhU2VydmljZSBjb2RlUmVzZXJ2YVNlcnZpY2UgY29kZVVzdWFyaW9SZXBvc2l0b3J5IGNvZGVTYWxhUmVwb3NpdG9yeSBjb2RlUmVzZXJ2YVJlcG9zaXRvcnkgY29kZURhdGFiYXNlCiAgICAgICAgICAgIGF1dG9MYXlvdXQgbHIgMjUwIDE4MAogICAgICAgIH0KCiAgICAgICAgc3R5bGVzIHsKICAgICAgICAgICAgZWxlbWVudCAiQ2xpZW50ZSIgewogICAgICAgICAgICAgICAgYmFja2dyb3VuZCAiIzA4NDI3YiIKICAgICAgICAgICAgICAgIGNvbG9yICIjZmZmZmZmIgogICAgICAgICAgICAgICAgc2hhcGUgUGVyc29uCiAgICAgICAgICAgIH0KICAgICAgICAgICAgZWxlbWVudCAiQWRtaW5pc3RyYWRvciIgewogICAgICAgICAgICAgICAgYmFja2dyb3VuZCAiIzA4NDI3YiIKICAgICAgICAgICAgICAgIGNvbG9yICIjZmZmZmZmIgogICAgICAgICAgICAgICAgc2hhcGUgUGVyc29uCiAgICAgICAgICAgIH0KICAgICAgICAgICAgZWxlbWVudCAiU29mdHdhcmUgU3lzdGVtIiB7CiAgICAgICAgICAgICAgICBiYWNrZ3JvdW5kICIjMGY3NjZlIgogICAgICAgICAgICAgICAgY29sb3IgIiNmZmZmZmYiCiAgICAgICAgICAgIH0KICAgICAgICAgICAgZWxlbWVudCAiQ29udGFpbmVyIiB7CiAgICAgICAgICAgICAgICBiYWNrZ3JvdW5kICIjNDM4ZGQ1IgogICAgICAgICAgICAgICAgY29sb3IgIiNmZmZmZmYiCiAgICAgICAgICAgIH0KICAgICAgICAgICAgZWxlbWVudCAiQ29tcG9uZW50IiB7CiAgICAgICAgICAgICAgICBiYWNrZ3JvdW5kICIjMjU2M2ViIgogICAgICAgICAgICAgICAgY29sb3IgIiNmZmZmZmYiCiAgICAgICAgICAgIH0KICAgICAgICAgICAgZWxlbWVudCAiRGF0YWJhc2UiIHsKICAgICAgICAgICAgICAgIGJhY2tncm91bmQgIiM0MzhkZDUiCiAgICAgICAgICAgICAgICBjb2xvciAiI2ZmZmZmZiIKICAgICAgICAgICAgICAgIHNoYXBlIEN5bGluZGVyCiAgICAgICAgICAgIH0KICAgICAgICAgICAgZWxlbWVudCAiRXh0ZXJubyIgewogICAgICAgICAgICAgICAgYmFja2dyb3VuZCAiIzk5OTk5OSIKICAgICAgICAgICAgICAgIGNvbG9yICIjZmZmZmZmIgogICAgICAgICAgICB9CiAgICAgICAgICAgIGVsZW1lbnQgIkNvZGUiIHsKICAgICAgICAgICAgICAgIGJhY2tncm91bmQgIiMzMzQxNTUiCiAgICAgICAgICAgICAgICBjb2xvciAiI2ZmZmZmZiIKICAgICAgICAgICAgICAgIHNoYXBlIENvbXBvbmVudAogICAgICAgICAgICB9CiAgICAgICAgICAgIHJlbGF0aW9uc2hpcCAiUmVsYXRpb25zaGlwIiB7CiAgICAgICAgICAgICAgICBjb2xvciAiIzQ3NTU2OSIKICAgICAgICAgICAgICAgIHRoaWNrbmVzcyAyCiAgICAgICAgICAgIH0KICAgICAgICB9CiAgICB9Cn0=",
+    "structurizr.inspection.error" : "61",
     "structurizr.inspection.info" : "0",
     "structurizr.inspection.ignore" : "0",
     "structurizr.inspection.warning" : "0"
@@ -870,10 +869,6 @@
       },
       "containerId" : "7",
       "elements" : [ {
-        "id" : "6",
-        "x" : 0,
-        "y" : 0
-      }, {
         "id" : "8",
         "x" : 0,
         "y" : 0
@@ -953,25 +948,49 @@
         "id" : "27",
         "x" : 0,
         "y" : 0
+      }, {
+        "id" : "28",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "29",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "30",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "31",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "32",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "33",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "34",
+        "x" : 0,
+        "y" : 0
       } ],
       "externalContainerBoundariesVisible" : false,
       "key" : "C3-componentes",
       "name" : "Component View: MH Coworking - API (Backend)",
       "order" : 3,
       "relationships" : [ {
-        "id" : "39"
+        "id" : "100"
       }, {
-        "id" : "40"
+        "id" : "101"
       }, {
-        "id" : "41"
+        "id" : "102"
       }, {
-        "id" : "42"
+        "id" : "103"
       }, {
-        "id" : "43"
-      }, {
-        "id" : "44"
-      }, {
-        "id" : "45"
+        "id" : "104"
       }, {
         "id" : "46"
       }, {
@@ -1012,6 +1031,74 @@
         "id" : "64"
       }, {
         "id" : "65"
+      }, {
+        "id" : "66"
+      }, {
+        "id" : "67"
+      }, {
+        "id" : "68"
+      }, {
+        "id" : "69"
+      }, {
+        "id" : "70"
+      }, {
+        "id" : "71"
+      }, {
+        "id" : "72"
+      }, {
+        "id" : "73"
+      }, {
+        "id" : "74"
+      }, {
+        "id" : "75"
+      }, {
+        "id" : "76"
+      }, {
+        "id" : "77"
+      }, {
+        "id" : "78"
+      }, {
+        "id" : "79"
+      }, {
+        "id" : "80"
+      }, {
+        "id" : "81"
+      }, {
+        "id" : "82"
+      }, {
+        "id" : "83"
+      }, {
+        "id" : "84"
+      }, {
+        "id" : "85"
+      }, {
+        "id" : "86"
+      }, {
+        "id" : "87"
+      }, {
+        "id" : "88"
+      }, {
+        "id" : "89"
+      }, {
+        "id" : "90"
+      }, {
+        "id" : "91"
+      }, {
+        "id" : "92"
+      }, {
+        "id" : "93"
+      }, {
+        "id" : "94"
+      }, {
+        "id" : "95"
+      }, {
+        "id" : "96"
+      }, {
+        "id" : "97"
+      }, {
+        "id" : "98"
+      }, {
+        "id" : "99"
       } ],
       "title" : "C3 — Componentes da API (Clean Architecture)"
     } ],
@@ -1095,7 +1182,7 @@
         "x" : 0,
         "y" : 0
       }, {
-        "id" : "27",
+        "id" : "34",
         "x" : 0,
         "y" : 0
       } ],
@@ -1104,148 +1191,32 @@
       "name" : "Container View: MH Coworking",
       "order" : 2,
       "relationships" : [ {
-        "id" : "28"
-      }, {
-        "id" : "30"
-      }, {
-        "id" : "32"
-      }, {
-        "id" : "33"
-      }, {
         "id" : "35"
       }, {
-        "id" : "36"
+        "id" : "37"
       }, {
-        "id" : "38"
+        "id" : "39"
+      }, {
+        "id" : "40"
+      }, {
+        "id" : "42"
+      }, {
+        "id" : "43"
+      }, {
+        "id" : "45"
       } ],
       "softwareSystemId" : "5",
       "title" : "C2 — Containers"
     } ],
-    "customViews" : [ {
-      "automaticLayout" : {
-        "edgeSeparation" : 50,
-        "nodeSeparation" : 180,
-        "rankDirection" : "LeftRight",
-        "rankSeparation" : 250,
-        "vertices" : true
-      },
-      "description" : "Mapa dos arquivos JavaScript existentes. No repositório, regras de negócio estão nos services; não há módulos separados de entidades nem interfaces explícitas de portas.",
-      "elements" : [ {
-        "id" : "66",
-        "x" : 0,
-        "y" : 0
-      }, {
-        "id" : "67",
-        "x" : 0,
-        "y" : 0
-      }, {
-        "id" : "68",
-        "x" : 0,
-        "y" : 0
-      }, {
-        "id" : "69",
-        "x" : 0,
-        "y" : 0
-      }, {
-        "id" : "70",
-        "x" : 0,
-        "y" : 0
-      }, {
-        "id" : "71",
-        "x" : 0,
-        "y" : 0
-      }, {
-        "id" : "72",
-        "x" : 0,
-        "y" : 0
-      }, {
-        "id" : "73",
-        "x" : 0,
-        "y" : 0
-      }, {
-        "id" : "74",
-        "x" : 0,
-        "y" : 0
-      }, {
-        "id" : "75",
-        "x" : 0,
-        "y" : 0
-      }, {
-        "id" : "76",
-        "x" : 0,
-        "y" : 0
-      }, {
-        "id" : "77",
-        "x" : 0,
-        "y" : 0
-      }, {
-        "id" : "78",
-        "x" : 0,
-        "y" : 0
-      }, {
-        "id" : "79",
-        "x" : 0,
-        "y" : 0
-      }, {
-        "id" : "80",
-        "x" : 0,
-        "y" : 0
-      }, {
-        "id" : "81",
-        "x" : 0,
-        "y" : 0
-      }, {
-        "id" : "82",
-        "x" : 0,
-        "y" : 0
-      } ],
+    "imageViews" : [ {
+      "content" : "data:image/svg+xml;base64,PHN2ZyB2ZXJzaW9uPSIxLjEiIGJhc2VQcm9maWxlPSJmdWxsIiB3aWR0aD0iMzQ2OS4wIiBoZWlnaHQ9IjM1NC4wIiB2aWV3Qm94PSIwIDAgMzQ2OSAzNTQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHhtbG5zOmV2PSJodHRwOi8vd3d3LnczLm9yZy8yMDAxL3htbC1ldmVudHMiPgoJPGRlc2MgPiMuaW50ZXJmYWNlOiBmaWxsPWxpZ2h0Ymx1ZQoJIy5lbnVtZXJhdGlvbjogZmlsbD1saWdodGdyZWVuCgkjLnR5cGU6IGZpbGw9bGlnaHRncmF5CgkjZGlyZWN0aW9uOiByaWdodFsmbHQ7aW50ZXJmYWNlJmd0O1VzdWFyaW9SZXBvc2l0b3J5fHwrY3JpYXJVc3VhcmlvKCk6IFVzdWFyaW87K2J1c2NhclBvcklkKCk6IFVzdWFyaW8gXHwgdW5kZWZpbmVkOytidXNjYXJQb3JFbWFpbCgpOiBVc3VhcmlvIFx8IHVuZGVmaW5lZDsrYXR1YWxpemFyKCk6IHZvaWQ7K2F0dWFsaXphclNlbmhhKCk6IHZvaWQ7K2V4Y2x1aXIoKTogdm9pZF0KCVsmbHQ7aW50ZXJmYWNlJmd0O1NhbGFSZXBvc2l0b3J5fHwrY3JpYXIoKTogU2FsYTsrYnVzY2FyUG9ySWQoKTogU2FsYSBcfCB1bmRlZmluZWQ7K2xpc3RhclRvZGFzKCk6IFNhbGFcW1xdOythdHVhbGl6YXIoKTogU2FsYTsrZXhjbHVpcigpOiB2b2lkOytwb3NzdWlSZXNlcnZhc0Z1dHVyYXMoKTogYm9vbGVhbl0KCVsmbHQ7aW50ZXJmYWNlJmd0O1Jlc2VydmFSZXBvc2l0b3J5fHwrY3JpYXIoKTogUmVzZXJ2YTsrYnVzY2FyUG9ySWQoKTogUmVzZXJ2YSBcfCB1bmRlZmluZWQ7K2xpc3RhclBvclNhbGFFRGF0YSgpOiBSZXNlcnZhXFtcXTsrbGlzdGFyKCk6IFJlc2VydmFMaXN0YWRhXFtcXTsrZXhjbHVpcigpOiBib29sZWFuXQoJWyZsdDtpbnRlcmZhY2UmZ3Q7UGFzc3dvcmRIYXNoZXJ8fCtoYXNoKCk6IFByb21pc2UmbHQ7c3RyaW5nJmd0OzsrY29tcGFyZSgpOiBQcm9taXNlJmx0O2Jvb2xlYW4mZ3Q7XQoJWyZsdDtpbnRlcmZhY2UmZ3Q7VG9rZW5TZXJ2aWNlfHwrc2lnbigpOiBzdHJpbmc7K3ZlcmlmeSgpOiBVc3VhcmlvQXV0ZW50aWNhZG9dCglbJmx0O2ludGVyZmFjZSZndDtFbWFpbFNlbmRlcnx8K2VudmlhcigpOiBQcm9taXNlJmx0O3ZvaWQmZ3Q7XQoJWyZsdDtpbnRlcmZhY2UmZ3Q7Q2xvY2t8fCtub3coKTogRGF0ZV0KCVtEb21haW5FcnJvcnwra2luZDogRXJyb3JLaW5kfF0KCVsmbHQ7aW50ZXJmYWNlJmd0O1VzdWFyaW98K2lkOiBudW1iZXI7K25vbWU6IHN0cmluZzsrZW1haWw6IHN0cmluZzsrc2VuaGE/OiBzdHJpbmc7K3RpcG86IFBlcmZpbHxdCglbJmx0O2ludGVyZmFjZSZndDtVc3VhcmlvQXV0ZW50aWNhZG98K2lkOiBudW1iZXI7K3RpcG86IFBlcmZpbHxdCglbJmx0O2ludGVyZmFjZSZndDtTYWxhfCtpZDogbnVtYmVyOytub21lOiBzdHJpbmc7K2Rlc2NyaWNhbzogc3RyaW5nIFx8IG51bGw7K2F0cmlidXRvczogc3RyaW5nIFx8IG51bGw7K3ZhbG9yX2hvcmE6IG51bWJlcjsraW1hZ2VtX3VybDogc3RyaW5nIFx8IG51bGx8XQoJWyZsdDtpbnRlcmZhY2UmZ3Q7UmVzZXJ2YXwraWQ6IG51bWJlcjsrdXN1YXJpb19pZDogbnVtYmVyOytzYWxhX2lkOiBudW1iZXI7K2RhdGE6IHN0cmluZzsraG9yYTogbnVtYmVyOyt2YWxvcjogbnVtYmVyfF0KCVsmbHQ7aW50ZXJmYWNlJmd0O1Jlc2VydmFMaXN0YWRhfCtzYWxhX25vbWU6IHN0cmluZzsrdXN1YXJpb19ub21lOiBzdHJpbmc7K3VzdWFyaW9fZW1haWw/OiBzdHJpbmd8XQoJWyZsdDtpbnRlcmZhY2UmZ3Q7U2FsYUlucHV0fCtub21lOiBzdHJpbmc7K2Rlc2NyaWNhbz86IHN0cmluZyBcfCBudWxsOythdHJpYnV0b3M/OiBzdHJpbmcgXHwgbnVsbDsrdmFsb3JfaG9yYTogc3RyaW5nIFx8IG51bWJlcjsraW1hZ2VtX3VybD86IHN0cmluZyBcfCBudWxsfF0KCVsmbHQ7aW50ZXJmYWNlJmd0O1Jlc2VydmFJbnB1dHwrc2FsYV9pZDogSWQ7K2RhdGE6IHN0cmluZzsraG9yYTogc3RyaW5nIFx8IG51bWJlcnxdCglbJmx0O2ludGVyZmFjZSZndDtDb25zdWx0YVJlc2VydmFzfCt1c3VhcmlvSWQ6IG51bWJlcjsrdGlwbzogUGVyZmlsOytzYWxhSWQ/OiBudW1iZXI7K2RhdGE/OiBzdHJpbmd8XQoJW1Jlc2VydmFdJmx0OzotLVtSZXNlcnZhTGlzdGFkYV08L2Rlc2M+Cgk8ZyBzdHJva2Utd2lkdGg9IjEuMCIgdGV4dC1hbGlnbj0ibGVmdCIgZm9udD0iMTJwdCBIZWx2ZXRpY2EsIEFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEycHQiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2EiIGZvbnQtd2VpZ2h0PSJub3JtYWwiIGZvbnQtc3R5bGU9Im5vcm1hbCI+CgkJPGcgZm9udC1mYW1pbHk9IkhlbHZldGljYSIgZm9udC1zaXplPSIxMnB0IiBmb250LXdlaWdodD0iYm9sZCIgZm9udC1zdHlsZT0ibm9ybWFsIiBzdHJva2Utd2lkdGg9IjMuMCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2U9IiMzMzMyMkUiPgoJCQk8ZyBzdHJva2U9InRyYW5zcGFyZW50IiBmaWxsPSJ0cmFuc3BhcmVudCI+CgkJCQk8cmVjdCB4PSIwLjAiIHk9IjAuMCIgaGVpZ2h0PSIzNTQuMCIgd2lkdGg9IjM0NjkuMCIgc3Ryb2tlPSJub25lIj48L3JlY3Q+CgkJCTwvZz4KCQkJPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOCwgOCkiIGZpbGw9IiMzMzMyMkUiPgoJCQkJPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjAsIDIwKSIgZmlsbD0iI2VlZThkNSIgZm9udC1mYW1pbHk9IkhlbHZldGljYSIgZm9udC1zaXplPSIxMnB0IiBmb250LXdlaWdodD0ibm9ybWFsIiBmb250LXN0eWxlPSJub3JtYWwiPgoJCQkJCTxnIHN0cm9rZS1kYXNoYXJyYXk9IjYgNiI+CgkJCQkJCTxwYXRoIGQ9Ik0yNjAyLjUgMTY2LjMgTDI2MDIuNSAxNzMgTDI2MDIuNSAxOTMgTDI2MDIuNSAxOTMuMCAiIGZpbGw9Im5vbmUiPjwvcGF0aD4KCQkJCQk8L2c+CgkJCQkJPHBhdGggZD0iTTI2MDcuOCAxNjYuMyBMMjYwMi41IDE2Ni4zIEwyNTk3LjIgMTY2LjMgTDI2MDIuNSAxNTMuMCBaIj48L3BhdGg+CgkJCQkJPGcgZGF0YS1uYW1lPSJTYWxhUmVwb3NpdG9yeSI+CgkJCQkJCTxnIGZpbGw9ImxpZ2h0Ymx1ZSIgc3Ryb2tlPSIjMzMzMjJFIiBkYXRhLW5hbWU9IlNhbGFSZXBvc2l0b3J5Ij4KCQkJCQkJCTxyZWN0IHg9IjAuMCIgeT0iMC4wIiBoZWlnaHQ9IjE1My4wIiB3aWR0aD0iMjk5LjAiIGRhdGEtbmFtZT0iU2FsYVJlcG9zaXRvcnkiPjwvcmVjdD4KCQkJCQkJCTxwYXRoIGQ9Ik0wLjAgMzIuMCBMMjk5LjAgMzIuMCIgZmlsbD0ibm9uZSIgZGF0YS1uYW1lPSJTYWxhUmVwb3NpdG9yeSI+PC9wYXRoPgoJCQkJCQkJPHBhdGggZD0iTTAuMCA0MC4wIEwyOTkuMCA0MC4wIiBmaWxsPSJub25lIiBkYXRhLW5hbWU9IlNhbGFSZXBvc2l0b3J5Ij48L3BhdGg+CgkJCQkJCTwvZz4KCQkJCQkJPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCwgMCkiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2EiIGZvbnQtc2l6ZT0iMTJwdCIgZm9udC13ZWlnaHQ9Im5vcm1hbCIgZm9udC1zdHlsZT0ibm9ybWFsIiBkYXRhLW5hbWU9IlNhbGFSZXBvc2l0b3J5IiBkYXRhLWNvbXBhcnRtZW50PSIwIj4KCQkJCQkJCTxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDgsIDgpIiBmaWxsPSIjMzMzMjJFIiB0ZXh0LWFsaWduPSJjZW50ZXIiIGRhdGEtbmFtZT0iU2FsYVJlcG9zaXRvcnkiIGRhdGEtY29tcGFydG1lbnQ9IjAiPgoJCQkJCQkJCTx0ZXh0IHg9IjE0MS41IiB5PSIxNC4xIiBzdHJva2U9Im5vbmUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRhdGEtbmFtZT0iU2FsYVJlcG9zaXRvcnkiIGRhdGEtY29tcGFydG1lbnQ9IjAiPlNhbGFSZXBvc2l0b3J5PC90ZXh0PgoJCQkJCQkJCQoJCQkJCQkJPC9nPgoJCQkJCQk8L2c+CgkJCQkJCTxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsIDMyKSIgZm9udC1mYW1pbHk9IkhlbHZldGljYSIgZm9udC1zaXplPSIxMnB0IiBmb250LXdlaWdodD0ibm9ybWFsIiBmb250LXN0eWxlPSJub3JtYWwiIGRhdGEtbmFtZT0iU2FsYVJlcG9zaXRvcnkiIGRhdGEtY29tcGFydG1lbnQ9IjEiPgoJCQkJCQkJPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOCwgOCkiIGZpbGw9IiMzMzMyMkUiIGRhdGEtbmFtZT0iU2FsYVJlcG9zaXRvcnkiIGRhdGEtY29tcGFydG1lbnQ9IjEiPgoJCQkJCQkJCQoJCQkJCQkJPC9nPgoJCQkJCQk8L2c+CgkJCQkJCTxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsIDQwKSIgZm9udC1mYW1pbHk9IkhlbHZldGljYSIgZm9udC1zaXplPSIxMnB0IiBmb250LXdlaWdodD0ibm9ybWFsIiBmb250LXN0eWxlPSJub3JtYWwiIGRhdGEtbmFtZT0iU2FsYVJlcG9zaXRvcnkiIGRhdGEtY29tcGFydG1lbnQ9IjIiPgoJCQkJCQkJPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOCwgOCkiIGZpbGw9IiMzMzMyMkUiIHRleHQtYWxpZ249ImxlZnQiIGRhdGEtbmFtZT0iU2FsYVJlcG9zaXRvcnkiIGRhdGEtY29tcGFydG1lbnQ9IjIiPgoJCQkJCQkJCTx0ZXh0IHg9IjAuMCIgeT0iMTQuMSIgc3Ryb2tlPSJub25lIiBkYXRhLW5hbWU9IlNhbGFSZXBvc2l0b3J5IiBkYXRhLWNvbXBhcnRtZW50PSIyIj4rY3JpYXIoKTogU2FsYTwvdGV4dD4KCQkJCQkJCQk8dGV4dCB4PSIwLjAiIHk9IjMwLjMiIHN0cm9rZT0ibm9uZSIgZGF0YS1uYW1lPSJTYWxhUmVwb3NpdG9yeSIgZGF0YS1jb21wYXJ0bWVudD0iMiI+K2J1c2NhclBvcklkKCk6IFNhbGEgfCB1bmRlZmluZWQ8L3RleHQ+CgkJCQkJCQkJPHRleHQgeD0iMC4wIiB5PSI0Ni41IiBzdHJva2U9Im5vbmUiIGRhdGEtbmFtZT0iU2FsYVJlcG9zaXRvcnkiIGRhdGEtY29tcGFydG1lbnQ9IjIiPitsaXN0YXJUb2RhcygpOiBTYWxhW108L3RleHQ+CgkJCQkJCQkJPHRleHQgeD0iMC4wIiB5PSI2Mi43IiBzdHJva2U9Im5vbmUiIGRhdGEtbmFtZT0iU2FsYVJlcG9zaXRvcnkiIGRhdGEtY29tcGFydG1lbnQ9IjIiPithdHVhbGl6YXIoKTogU2FsYTwvdGV4dD4KCQkJCQkJCQk8dGV4dCB4PSIwLjAiIHk9Ijc4LjkiIHN0cm9rZT0ibm9uZSIgZGF0YS1uYW1lPSJTYWxhUmVwb3NpdG9yeSIgZGF0YS1jb21wYXJ0bWVudD0iMiI+K2V4Y2x1aXIoKTogdm9pZDwvdGV4dD4KCQkJCQkJCQk8dGV4dCB4PSIwLjAiIHk9Ijk1LjEiIHN0cm9rZT0ibm9uZSIgZGF0YS1uYW1lPSJTYWxhUmVwb3NpdG9yeSIgZGF0YS1jb21wYXJ0bWVudD0iMiI+K3Bvc3N1aVJlc2VydmFzRnV0dXJhcygpOiBib29sZWFuPC90ZXh0PgoJCQkJCQkJCQoJCQkJCQkJPC9nPgoJCQkJCQk8L2c+CgkJCQkJPC9nPgoJCQkJCTxnIGRhdGEtbmFtZT0iUmVzZXJ2YVJlcG9zaXRvcnkiPgoJCQkJCQk8ZyBmaWxsPSJsaWdodGJsdWUiIHN0cm9rZT0iIzMzMzIyRSIgZGF0YS1uYW1lPSJSZXNlcnZhUmVwb3NpdG9yeSI+CgkJCQkJCQk8cmVjdCB4PSIzMzkuMCIgeT0iOC4wIiBoZWlnaHQ9IjEzNy4wIiB3aWR0aD0iMzA0LjAiIGRhdGEtbmFtZT0iUmVzZXJ2YVJlcG9zaXRvcnkiPjwvcmVjdD4KCQkJCQkJCTxwYXRoIGQ9Ik0zMzkuMCA0MC4wIEw2NDMuMCA0MC4wIiBmaWxsPSJub25lIiBkYXRhLW5hbWU9IlJlc2VydmFSZXBvc2l0b3J5Ij48L3BhdGg+CgkJCQkJCQk8cGF0aCBkPSJNMzM5LjAgNDguMCBMNjQzLjAgNDguMCIgZmlsbD0ibm9uZSIgZGF0YS1uYW1lPSJSZXNlcnZhUmVwb3NpdG9yeSI+PC9wYXRoPgoJCQkJCQk8L2c+CgkJCQkJCTxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMzOSwgOCkiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2EiIGZvbnQtc2l6ZT0iMTJwdCIgZm9udC13ZWlnaHQ9Im5vcm1hbCIgZm9udC1zdHlsZT0ibm9ybWFsIiBkYXRhLW5hbWU9IlJlc2VydmFSZXBvc2l0b3J5IiBkYXRhLWNvbXBhcnRtZW50PSIwIj4KCQkJCQkJCTxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDgsIDgpIiBmaWxsPSIjMzMzMjJFIiB0ZXh0LWFsaWduPSJjZW50ZXIiIGRhdGEtbmFtZT0iUmVzZXJ2YVJlcG9zaXRvcnkiIGRhdGEtY29tcGFydG1lbnQ9IjAiPgoJCQkJCQkJCTx0ZXh0IHg9IjE0NC4wIiB5PSIxNC4xIiBzdHJva2U9Im5vbmUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRhdGEtbmFtZT0iUmVzZXJ2YVJlcG9zaXRvcnkiIGRhdGEtY29tcGFydG1lbnQ9IjAiPlJlc2VydmFSZXBvc2l0b3J5PC90ZXh0PgoJCQkJCQkJCQoJCQkJCQkJPC9nPgoJCQkJCQk8L2c+CgkJCQkJCTxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMzOSwgNDApIiBmb250LWZhbWlseT0iSGVsdmV0aWNhIiBmb250LXNpemU9IjEycHQiIGZvbnQtd2VpZ2h0PSJub3JtYWwiIGZvbnQtc3R5bGU9Im5vcm1hbCIgZGF0YS1uYW1lPSJSZXNlcnZhUmVwb3NpdG9yeSIgZGF0YS1jb21wYXJ0bWVudD0iMSI+CgkJCQkJCQk8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4LCA4KSIgZmlsbD0iIzMzMzIyRSIgZGF0YS1uYW1lPSJSZXNlcnZhUmVwb3NpdG9yeSIgZGF0YS1jb21wYXJ0bWVudD0iMSI+CgkJCQkJCQkJCgkJCQkJCQk8L2c+CgkJCQkJCTwvZz4KCQkJCQkJPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzM5LCA0OCkiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2EiIGZvbnQtc2l6ZT0iMTJwdCIgZm9udC13ZWlnaHQ9Im5vcm1hbCIgZm9udC1zdHlsZT0ibm9ybWFsIiBkYXRhLW5hbWU9IlJlc2VydmFSZXBvc2l0b3J5IiBkYXRhLWNvbXBhcnRtZW50PSIyIj4KCQkJCQkJCTxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDgsIDgpIiBmaWxsPSIjMzMzMjJFIiB0ZXh0LWFsaWduPSJsZWZ0IiBkYXRhLW5hbWU9IlJlc2VydmFSZXBvc2l0b3J5IiBkYXRhLWNvbXBhcnRtZW50PSIyIj4KCQkJCQkJCQk8dGV4dCB4PSIwLjAiIHk9IjE0LjEiIHN0cm9rZT0ibm9uZSIgZGF0YS1uYW1lPSJSZXNlcnZhUmVwb3NpdG9yeSIgZGF0YS1jb21wYXJ0bWVudD0iMiI+K2NyaWFyKCk6IFJlc2VydmE8L3RleHQ+CgkJCQkJCQkJPHRleHQgeD0iMC4wIiB5PSIzMC4zIiBzdHJva2U9Im5vbmUiIGRhdGEtbmFtZT0iUmVzZXJ2YVJlcG9zaXRvcnkiIGRhdGEtY29tcGFydG1lbnQ9IjIiPitidXNjYXJQb3JJZCgpOiBSZXNlcnZhIHwgdW5kZWZpbmVkPC90ZXh0PgoJCQkJCQkJCTx0ZXh0IHg9IjAuMCIgeT0iNDYuNSIgc3Ryb2tlPSJub25lIiBkYXRhLW5hbWU9IlJlc2VydmFSZXBvc2l0b3J5IiBkYXRhLWNvbXBhcnRtZW50PSIyIj4rbGlzdGFyUG9yU2FsYUVEYXRhKCk6IFJlc2VydmFbXTwvdGV4dD4KCQkJCQkJCQk8dGV4dCB4PSIwLjAiIHk9IjYyLjciIHN0cm9rZT0ibm9uZSIgZGF0YS1uYW1lPSJSZXNlcnZhUmVwb3NpdG9yeSIgZGF0YS1jb21wYXJ0bWVudD0iMiI+K2xpc3RhcigpOiBSZXNlcnZhTGlzdGFkYVtdPC90ZXh0PgoJCQkJCQkJCTx0ZXh0IHg9IjAuMCIgeT0iNzguOSIgc3Ryb2tlPSJub25lIiBkYXRhLW5hbWU9IlJlc2VydmFSZXBvc2l0b3J5IiBkYXRhLWNvbXBhcnRtZW50PSIyIj4rZXhjbHVpcigpOiBib29sZWFuPC90ZXh0PgoJCQkJCQkJCQoJCQkJCQkJPC9nPgoJCQkJCQk8L2c+CgkJCQkJPC9nPgoJCQkJCTxnIGRhdGEtbmFtZT0iUGFzc3dvcmRIYXNoZXIiPgoJCQkJCQk8ZyBmaWxsPSJsaWdodGJsdWUiIHN0cm9rZT0iIzMzMzIyRSIgZGF0YS1uYW1lPSJQYXNzd29yZEhhc2hlciI+CgkJCQkJCQk8cmVjdCB4PSI2ODMuMCIgeT0iMzIuNSIgaGVpZ2h0PSI4OC4wIiB3aWR0aD0iMjY1LjAiIGRhdGEtbmFtZT0iUGFzc3dvcmRIYXNoZXIiPjwvcmVjdD4KCQkJCQkJCTxwYXRoIGQ9Ik02ODMuMCA2NC41IEw5NDguMCA2NC41IiBmaWxsPSJub25lIiBkYXRhLW5hbWU9IlBhc3N3b3JkSGFzaGVyIj48L3BhdGg+CgkJCQkJCQk8cGF0aCBkPSJNNjgzLjAgNzIuNSBMOTQ4LjAgNzIuNSIgZmlsbD0ibm9uZSIgZGF0YS1uYW1lPSJQYXNzd29yZEhhc2hlciI+PC9wYXRoPgoJCQkJCQk8L2c+CgkJCQkJCTxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY4MywgMzIuNSkiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2EiIGZvbnQtc2l6ZT0iMTJwdCIgZm9udC13ZWlnaHQ9Im5vcm1hbCIgZm9udC1zdHlsZT0ibm9ybWFsIiBkYXRhLW5hbWU9IlBhc3N3b3JkSGFzaGVyIiBkYXRhLWNvbXBhcnRtZW50PSIwIj4KCQkJCQkJCTxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDgsIDgpIiBmaWxsPSIjMzMzMjJFIiB0ZXh0LWFsaWduPSJjZW50ZXIiIGRhdGEtbmFtZT0iUGFzc3dvcmRIYXNoZXIiIGRhdGEtY29tcGFydG1lbnQ9IjAiPgoJCQkJCQkJCTx0ZXh0IHg9IjEyNC41IiB5PSIxNC4xIiBzdHJva2U9Im5vbmUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRhdGEtbmFtZT0iUGFzc3dvcmRIYXNoZXIiIGRhdGEtY29tcGFydG1lbnQ9IjAiPlBhc3N3b3JkSGFzaGVyPC90ZXh0PgoJCQkJCQkJCQoJCQkJCQkJPC9nPgoJCQkJCQk8L2c+CgkJCQkJCTxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY4MywgNjQuNSkiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2EiIGZvbnQtc2l6ZT0iMTJwdCIgZm9udC13ZWlnaHQ9Im5vcm1hbCIgZm9udC1zdHlsZT0ibm9ybWFsIiBkYXRhLW5hbWU9IlBhc3N3b3JkSGFzaGVyIiBkYXRhLWNvbXBhcnRtZW50PSIxIj4KCQkJCQkJCTxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDgsIDgpIiBmaWxsPSIjMzMzMjJFIiBkYXRhLW5hbWU9IlBhc3N3b3JkSGFzaGVyIiBkYXRhLWNvbXBhcnRtZW50PSIxIj4KCQkJCQkJCQkKCQkJCQkJCTwvZz4KCQkJCQkJPC9nPgoJCQkJCQk8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2ODMsIDcyLjUpIiBmb250LWZhbWlseT0iSGVsdmV0aWNhIiBmb250LXNpemU9IjEycHQiIGZvbnQtd2VpZ2h0PSJub3JtYWwiIGZvbnQtc3R5bGU9Im5vcm1hbCIgZGF0YS1uYW1lPSJQYXNzd29yZEhhc2hlciIgZGF0YS1jb21wYXJ0bWVudD0iMiI+CgkJCQkJCQk8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4LCA4KSIgZmlsbD0iIzMzMzIyRSIgdGV4dC1hbGlnbj0ibGVmdCIgZGF0YS1uYW1lPSJQYXNzd29yZEhhc2hlciIgZGF0YS1jb21wYXJ0bWVudD0iMiI+CgkJCQkJCQkJPHRleHQgeD0iMC4wIiB5PSIxNC4xIiBzdHJva2U9Im5vbmUiIGRhdGEtbmFtZT0iUGFzc3dvcmRIYXNoZXIiIGRhdGEtY29tcGFydG1lbnQ9IjIiPitoYXNoKCk6IFByb21pc2UmbHQ7c3RyaW5nJmd0OzwvdGV4dD4KCQkJCQkJCQk8dGV4dCB4PSIwLjAiIHk9IjMwLjMiIHN0cm9rZT0ibm9uZSIgZGF0YS1uYW1lPSJQYXNzd29yZEhhc2hlciIgZGF0YS1jb21wYXJ0bWVudD0iMiI+K2NvbXBhcmUoKTogUHJvbWlzZSZsdDtib29sZWFuJmd0OzwvdGV4dD4KCQkJCQkJCQkKCQkJCQkJCTwvZz4KCQkJCQkJPC9nPgoJCQkJCTwvZz4KCQkJCQk8ZyBkYXRhLW5hbWU9IlRva2VuU2VydmljZSI+CgkJCQkJCTxnIGZpbGw9ImxpZ2h0Ymx1ZSIgc3Ryb2tlPSIjMzMzMjJFIiBkYXRhLW5hbWU9IlRva2VuU2VydmljZSI+CgkJCQkJCQk8cmVjdCB4PSI5ODguMCIgeT0iMzIuNSIgaGVpZ2h0PSI4OC4wIiB3aWR0aD0iMjQ2LjAiIGRhdGEtbmFtZT0iVG9rZW5TZXJ2aWNlIj48L3JlY3Q+CgkJCQkJCQk8cGF0aCBkPSJNOTg4LjAgNjQuNSBMMTIzNC4wIDY0LjUiIGZpbGw9Im5vbmUiIGRhdGEtbmFtZT0iVG9rZW5TZXJ2aWNlIj48L3BhdGg+CgkJCQkJCQk8cGF0aCBkPSJNOTg4LjAgNzIuNSBMMTIzNC4wIDcyLjUiIGZpbGw9Im5vbmUiIGRhdGEtbmFtZT0iVG9rZW5TZXJ2aWNlIj48L3BhdGg+CgkJCQkJCTwvZz4KCQkJCQkJPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTg4LCAzMi41KSIgZm9udC1mYW1pbHk9IkhlbHZldGljYSIgZm9udC1zaXplPSIxMnB0IiBmb250LXdlaWdodD0ibm9ybWFsIiBmb250LXN0eWxlPSJub3JtYWwiIGRhdGEtbmFtZT0iVG9rZW5TZXJ2aWNlIiBkYXRhLWNvbXBhcnRtZW50PSIwIj4KCQkJCQkJCTxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDgsIDgpIiBmaWxsPSIjMzMzMjJFIiB0ZXh0LWFsaWduPSJjZW50ZXIiIGRhdGEtbmFtZT0iVG9rZW5TZXJ2aWNlIiBkYXRhLWNvbXBhcnRtZW50PSIwIj4KCQkJCQkJCQk8dGV4dCB4PSIxMTUuMCIgeT0iMTQuMSIgc3Ryb2tlPSJub25lIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkYXRhLW5hbWU9IlRva2VuU2VydmljZSIgZGF0YS1jb21wYXJ0bWVudD0iMCI+VG9rZW5TZXJ2aWNlPC90ZXh0PgoJCQkJCQkJCQoJCQkJCQkJPC9nPgoJCQkJCQk8L2c+CgkJCQkJCTxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDk4OCwgNjQuNSkiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2EiIGZvbnQtc2l6ZT0iMTJwdCIgZm9udC13ZWlnaHQ9Im5vcm1hbCIgZm9udC1zdHlsZT0ibm9ybWFsIiBkYXRhLW5hbWU9IlRva2VuU2VydmljZSIgZGF0YS1jb21wYXJ0bWVudD0iMSI+CgkJCQkJCQk8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4LCA4KSIgZmlsbD0iIzMzMzIyRSIgZGF0YS1uYW1lPSJUb2tlblNlcnZpY2UiIGRhdGEtY29tcGFydG1lbnQ9IjEiPgoJCQkJCQkJCQoJCQkJCQkJPC9nPgoJCQkJCQk8L2c+CgkJCQkJCTxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDk4OCwgNzIuNSkiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2EiIGZvbnQtc2l6ZT0iMTJwdCIgZm9udC13ZWlnaHQ9Im5vcm1hbCIgZm9udC1zdHlsZT0ibm9ybWFsIiBkYXRhLW5hbWU9IlRva2VuU2VydmljZSIgZGF0YS1jb21wYXJ0bWVudD0iMiI+CgkJCQkJCQk8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4LCA4KSIgZmlsbD0iIzMzMzIyRSIgdGV4dC1hbGlnbj0ibGVmdCIgZGF0YS1uYW1lPSJUb2tlblNlcnZpY2UiIGRhdGEtY29tcGFydG1lbnQ9IjIiPgoJCQkJCQkJCTx0ZXh0IHg9IjAuMCIgeT0iMTQuMSIgc3Ryb2tlPSJub25lIiBkYXRhLW5hbWU9IlRva2VuU2VydmljZSIgZGF0YS1jb21wYXJ0bWVudD0iMiI+K3NpZ24oKTogc3RyaW5nPC90ZXh0PgoJCQkJCQkJCTx0ZXh0IHg9IjAuMCIgeT0iMzAuMyIgc3Ryb2tlPSJub25lIiBkYXRhLW5hbWU9IlRva2VuU2VydmljZSIgZGF0YS1jb21wYXJ0bWVudD0iMiI+K3ZlcmlmeSgpOiBVc3VhcmlvQXV0ZW50aWNhZG88L3RleHQ+CgkJCQkJCQkJCgkJCQkJCQk8L2c+CgkJCQkJCTwvZz4KCQkJCQk8L2c+CgkJCQkJPGcgZGF0YS1uYW1lPSJFbWFpbFNlbmRlciI+CgkJCQkJCTxnIGZpbGw9ImxpZ2h0Ymx1ZSIgc3Ryb2tlPSIjMzMzMjJFIiBkYXRhLW5hbWU9IkVtYWlsU2VuZGVyIj4KCQkJCQkJCTxyZWN0IHg9IjEyNzQuMCIgeT0iNDAuNSIgaGVpZ2h0PSI3Mi4wIiB3aWR0aD0iMjE0LjAiIGRhdGEtbmFtZT0iRW1haWxTZW5kZXIiPjwvcmVjdD4KCQkJCQkJCTxwYXRoIGQ9Ik0xMjc0LjAgNzIuNSBMMTQ4OC4wIDcyLjUiIGZpbGw9Im5vbmUiIGRhdGEtbmFtZT0iRW1haWxTZW5kZXIiPjwvcGF0aD4KCQkJCQkJCTxwYXRoIGQ9Ik0xMjc0LjAgODAuNSBMMTQ4OC4wIDgwLjUiIGZpbGw9Im5vbmUiIGRhdGEtbmFtZT0iRW1haWxTZW5kZXIiPjwvcGF0aD4KCQkJCQkJPC9nPgoJCQkJCQk8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMjc0LCA0MC41KSIgZm9udC1mYW1pbHk9IkhlbHZldGljYSIgZm9udC1zaXplPSIxMnB0IiBmb250LXdlaWdodD0ibm9ybWFsIiBmb250LXN0eWxlPSJub3JtYWwiIGRhdGEtbmFtZT0iRW1haWxTZW5kZXIiIGRhdGEtY29tcGFydG1lbnQ9IjAiPgoJCQkJCQkJPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOCwgOCkiIGZpbGw9IiMzMzMyMkUiIHRleHQtYWxpZ249ImNlbnRlciIgZGF0YS1uYW1lPSJFbWFpbFNlbmRlciIgZGF0YS1jb21wYXJ0bWVudD0iMCI+CgkJCQkJCQkJPHRleHQgeD0iOTkuMCIgeT0iMTQuMSIgc3Ryb2tlPSJub25lIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkYXRhLW5hbWU9IkVtYWlsU2VuZGVyIiBkYXRhLWNvbXBhcnRtZW50PSIwIj5FbWFpbFNlbmRlcjwvdGV4dD4KCQkJCQkJCQkKCQkJCQkJCTwvZz4KCQkJCQkJPC9nPgoJCQkJCQk8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMjc0LCA3Mi41KSIgZm9udC1mYW1pbHk9IkhlbHZldGljYSIgZm9udC1zaXplPSIxMnB0IiBmb250LXdlaWdodD0ibm9ybWFsIiBmb250LXN0eWxlPSJub3JtYWwiIGRhdGEtbmFtZT0iRW1haWxTZW5kZXIiIGRhdGEtY29tcGFydG1lbnQ9IjEiPgoJCQkJCQkJPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOCwgOCkiIGZpbGw9IiMzMzMyMkUiIGRhdGEtbmFtZT0iRW1haWxTZW5kZXIiIGRhdGEtY29tcGFydG1lbnQ9IjEiPgoJCQkJCQkJCQoJCQkJCQkJPC9nPgoJCQkJCQk8L2c+CgkJCQkJCTxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEyNzQsIDgwLjUpIiBmb250LWZhbWlseT0iSGVsdmV0aWNhIiBmb250LXNpemU9IjEycHQiIGZvbnQtd2VpZ2h0PSJub3JtYWwiIGZvbnQtc3R5bGU9Im5vcm1hbCIgZGF0YS1uYW1lPSJFbWFpbFNlbmRlciIgZGF0YS1jb21wYXJ0bWVudD0iMiI+CgkJCQkJCQk8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4LCA4KSIgZmlsbD0iIzMzMzIyRSIgdGV4dC1hbGlnbj0ibGVmdCIgZGF0YS1uYW1lPSJFbWFpbFNlbmRlciIgZGF0YS1jb21wYXJ0bWVudD0iMiI+CgkJCQkJCQkJPHRleHQgeD0iMC4wIiB5PSIxNC4xIiBzdHJva2U9Im5vbmUiIGRhdGEtbmFtZT0iRW1haWxTZW5kZXIiIGRhdGEtY29tcGFydG1lbnQ9IjIiPitlbnZpYXIoKTogUHJvbWlzZSZsdDt2b2lkJmd0OzwvdGV4dD4KCQkJCQkJCQkKCQkJCQkJCTwvZz4KCQkJCQkJPC9nPgoJCQkJCTwvZz4KCQkJCQk8ZyBkYXRhLW5hbWU9IkNsb2NrIj4KCQkJCQkJPGcgZmlsbD0ibGlnaHRibHVlIiBzdHJva2U9IiMzMzMyMkUiIGRhdGEtbmFtZT0iQ2xvY2siPgoJCQkJCQkJPHJlY3QgeD0iMTUyOC4wIiB5PSI0MC41IiBoZWlnaHQ9IjcyLjAiIHdpZHRoPSIxMTcuMCIgZGF0YS1uYW1lPSJDbG9jayI+PC9yZWN0PgoJCQkJCQkJPHBhdGggZD0iTTE1MjguMCA3Mi41IEwxNjQ1LjAgNzIuNSIgZmlsbD0ibm9uZSIgZGF0YS1uYW1lPSJDbG9jayI+PC9wYXRoPgoJCQkJCQkJPHBhdGggZD0iTTE1MjguMCA4MC41IEwxNjQ1LjAgODAuNSIgZmlsbD0ibm9uZSIgZGF0YS1uYW1lPSJDbG9jayI+PC9wYXRoPgoJCQkJCQk8L2c+CgkJCQkJCTxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE1MjgsIDQwLjUpIiBmb250LWZhbWlseT0iSGVsdmV0aWNhIiBmb250LXNpemU9IjEycHQiIGZvbnQtd2VpZ2h0PSJub3JtYWwiIGZvbnQtc3R5bGU9Im5vcm1hbCIgZGF0YS1uYW1lPSJDbG9jayIgZGF0YS1jb21wYXJ0bWVudD0iMCI+CgkJCQkJCQk8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4LCA4KSIgZmlsbD0iIzMzMzIyRSIgdGV4dC1hbGlnbj0iY2VudGVyIiBkYXRhLW5hbWU9IkNsb2NrIiBkYXRhLWNvbXBhcnRtZW50PSIwIj4KCQkJCQkJCQk8dGV4dCB4PSI1MC41IiB5PSIxNC4xIiBzdHJva2U9Im5vbmUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRhdGEtbmFtZT0iQ2xvY2siIGRhdGEtY29tcGFydG1lbnQ9IjAiPkNsb2NrPC90ZXh0PgoJCQkJCQkJCQoJCQkJCQkJPC9nPgoJCQkJCQk8L2c+CgkJCQkJCTxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE1MjgsIDcyLjUpIiBmb250LWZhbWlseT0iSGVsdmV0aWNhIiBmb250LXNpemU9IjEycHQiIGZvbnQtd2VpZ2h0PSJub3JtYWwiIGZvbnQtc3R5bGU9Im5vcm1hbCIgZGF0YS1uYW1lPSJDbG9jayIgZGF0YS1jb21wYXJ0bWVudD0iMSI+CgkJCQkJCQk8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4LCA4KSIgZmlsbD0iIzMzMzIyRSIgZGF0YS1uYW1lPSJDbG9jayIgZGF0YS1jb21wYXJ0bWVudD0iMSI+CgkJCQkJCQkJCgkJCQkJCQk8L2c+CgkJCQkJCTwvZz4KCQkJCQkJPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTUyOCwgODAuNSkiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2EiIGZvbnQtc2l6ZT0iMTJwdCIgZm9udC13ZWlnaHQ9Im5vcm1hbCIgZm9udC1zdHlsZT0ibm9ybWFsIiBkYXRhLW5hbWU9IkNsb2NrIiBkYXRhLWNvbXBhcnRtZW50PSIyIj4KCQkJCQkJCTxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDgsIDgpIiBmaWxsPSIjMzMzMjJFIiB0ZXh0LWFsaWduPSJsZWZ0IiBkYXRhLW5hbWU9IkNsb2NrIiBkYXRhLWNvbXBhcnRtZW50PSIyIj4KCQkJCQkJCQk8dGV4dCB4PSIwLjAiIHk9IjE0LjEiIHN0cm9rZT0ibm9uZSIgZGF0YS1uYW1lPSJDbG9jayIgZGF0YS1jb21wYXJ0bWVudD0iMiI+K25vdygpOiBEYXRlPC90ZXh0PgoJCQkJCQkJCQoJCQkJCQkJPC9nPgoJCQkJCQk8L2c+CgkJCQkJPC9nPgoJCQkJCTxnIGRhdGEtbmFtZT0iRG9tYWluRXJyb3IiPgoJCQkJCQk8ZyBmaWxsPSIjZWVlOGQ1IiBzdHJva2U9IiMzMzMyMkUiIGRhdGEtbmFtZT0iRG9tYWluRXJyb3IiPgoJCQkJCQkJPHJlY3QgeD0iMTY4NS4wIiB5PSI0MC41IiBoZWlnaHQ9IjcyLjAiIHdpZHRoPSIxNDMuMCIgZGF0YS1uYW1lPSJEb21haW5FcnJvciI+PC9yZWN0PgoJCQkJCQkJPHBhdGggZD0iTTE2ODUuMCA3Mi41IEwxODI4LjAgNzIuNSIgZmlsbD0ibm9uZSIgZGF0YS1uYW1lPSJEb21haW5FcnJvciI+PC9wYXRoPgoJCQkJCQkJPHBhdGggZD0iTTE2ODUuMCAxMDQuNSBMMTgyOC4wIDEwNC41IiBmaWxsPSJub25lIiBkYXRhLW5hbWU9IkRvbWFpbkVycm9yIj48L3BhdGg+CgkJCQkJCTwvZz4KCQkJCQkJPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTY4NSwgNDAuNSkiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2EiIGZvbnQtc2l6ZT0iMTJwdCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZvbnQtc3R5bGU9Im5vcm1hbCIgZGF0YS1uYW1lPSJEb21haW5FcnJvciIgZGF0YS1jb21wYXJ0bWVudD0iMCI+CgkJCQkJCQk8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4LCA4KSIgZmlsbD0iIzMzMzIyRSIgdGV4dC1hbGlnbj0iY2VudGVyIiBkYXRhLW5hbWU9IkRvbWFpbkVycm9yIiBkYXRhLWNvbXBhcnRtZW50PSIwIj4KCQkJCQkJCQk8dGV4dCB4PSI2My41IiB5PSIxNC4xIiBzdHJva2U9Im5vbmUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRhdGEtbmFtZT0iRG9tYWluRXJyb3IiIGRhdGEtY29tcGFydG1lbnQ9IjAiPkRvbWFpbkVycm9yPC90ZXh0PgoJCQkJCQkJCQoJCQkJCQkJPC9nPgoJCQkJCQk8L2c+CgkJCQkJCTxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE2ODUsIDcyLjUpIiBmb250LWZhbWlseT0iSGVsdmV0aWNhIiBmb250LXNpemU9IjEycHQiIGZvbnQtd2VpZ2h0PSJub3JtYWwiIGZvbnQtc3R5bGU9Im5vcm1hbCIgZGF0YS1uYW1lPSJEb21haW5FcnJvciIgZGF0YS1jb21wYXJ0bWVudD0iMSI+CgkJCQkJCQk8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4LCA4KSIgZmlsbD0iIzMzMzIyRSIgdGV4dC1hbGlnbj0ibGVmdCIgZGF0YS1uYW1lPSJEb21haW5FcnJvciIgZGF0YS1jb21wYXJ0bWVudD0iMSI+CgkJCQkJCQkJPHRleHQgeD0iMC4wIiB5PSIxNC4xIiBzdHJva2U9Im5vbmUiIGRhdGEtbmFtZT0iRG9tYWluRXJyb3IiIGRhdGEtY29tcGFydG1lbnQ9IjEiPitraW5kOiBFcnJvcktpbmQ8L3RleHQ+CgkJCQkJCQkJCgkJCQkJCQk8L2c+CgkJCQkJCTwvZz4KCQkJCQkJPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTY4NSwgMTA0LjUpIiBmb250LWZhbWlseT0iSGVsdmV0aWNhIiBmb250LXNpemU9IjEycHQiIGZvbnQtd2VpZ2h0PSJub3JtYWwiIGZvbnQtc3R5bGU9Im5vcm1hbCIgZGF0YS1uYW1lPSJEb21haW5FcnJvciIgZGF0YS1jb21wYXJ0bWVudD0iMiI+CgkJCQkJCQk8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4LCA4KSIgZmlsbD0iIzMzMzIyRSIgZGF0YS1uYW1lPSJEb21haW5FcnJvciIgZGF0YS1jb21wYXJ0bWVudD0iMiI+CgkJCQkJCQkJCgkJCQkJCQk8L2c+CgkJCQkJCTwvZz4KCQkJCQk8L2c+CgkJCQkJPGcgZGF0YS1uYW1lPSJVc3VhcmlvIj4KCQkJCQkJPGcgZmlsbD0ibGlnaHRibHVlIiBzdHJva2U9IiMzMzMyMkUiIGRhdGEtbmFtZT0iVXN1YXJpbyI+CgkJCQkJCQk8cmVjdCB4PSIxODY4LjAiIHk9IjguMCIgaGVpZ2h0PSIxMzcuMCIgd2lkdGg9IjEzOS4wIiBkYXRhLW5hbWU9IlVzdWFyaW8iPjwvcmVjdD4KCQkJCQkJCTxwYXRoIGQ9Ik0xODY4LjAgNDAuMCBMMjAwNy4wIDQwLjAiIGZpbGw9Im5vbmUiIGRhdGEtbmFtZT0iVXN1YXJpbyI+PC9wYXRoPgoJCQkJCQkJPHBhdGggZD0iTTE4NjguMCAxMzcuMCBMMjAwNy4wIDEzNy4wIiBmaWxsPSJub25lIiBkYXRhLW5hbWU9IlVzdWFyaW8iPjwvcGF0aD4KCQkJCQkJPC9nPgoJCQkJCQk8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxODY4LCA4KSIgZm9udC1mYW1pbHk9IkhlbHZldGljYSIgZm9udC1zaXplPSIxMnB0IiBmb250LXdlaWdodD0ibm9ybWFsIiBmb250LXN0eWxlPSJub3JtYWwiIGRhdGEtbmFtZT0iVXN1YXJpbyIgZGF0YS1jb21wYXJ0bWVudD0iMCI+CgkJCQkJCQk8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4LCA4KSIgZmlsbD0iIzMzMzIyRSIgdGV4dC1hbGlnbj0iY2VudGVyIiBkYXRhLW5hbWU9IlVzdWFyaW8iIGRhdGEtY29tcGFydG1lbnQ9IjAiPgoJCQkJCQkJCTx0ZXh0IHg9IjYxLjUiIHk9IjE0LjEiIHN0cm9rZT0ibm9uZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZGF0YS1uYW1lPSJVc3VhcmlvIiBkYXRhLWNvbXBhcnRtZW50PSIwIj5Vc3VhcmlvPC90ZXh0PgoJCQkJCQkJCQoJCQkJCQkJPC9nPgoJCQkJCQk8L2c+CgkJCQkJCTxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE4NjgsIDQwKSIgZm9udC1mYW1pbHk9IkhlbHZldGljYSIgZm9udC1zaXplPSIxMnB0IiBmb250LXdlaWdodD0ibm9ybWFsIiBmb250LXN0eWxlPSJub3JtYWwiIGRhdGEtbmFtZT0iVXN1YXJpbyIgZGF0YS1jb21wYXJ0bWVudD0iMSI+CgkJCQkJCQk8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4LCA4KSIgZmlsbD0iIzMzMzIyRSIgdGV4dC1hbGlnbj0ibGVmdCIgZGF0YS1uYW1lPSJVc3VhcmlvIiBkYXRhLWNvbXBhcnRtZW50PSIxIj4KCQkJCQkJCQk8dGV4dCB4PSIwLjAiIHk9IjE0LjEiIHN0cm9rZT0ibm9uZSIgZGF0YS1uYW1lPSJVc3VhcmlvIiBkYXRhLWNvbXBhcnRtZW50PSIxIj4raWQ6IG51bWJlcjwvdGV4dD4KCQkJCQkJCQk8dGV4dCB4PSIwLjAiIHk9IjMwLjMiIHN0cm9rZT0ibm9uZSIgZGF0YS1uYW1lPSJVc3VhcmlvIiBkYXRhLWNvbXBhcnRtZW50PSIxIj4rbm9tZTogc3RyaW5nPC90ZXh0PgoJCQkJCQkJCTx0ZXh0IHg9IjAuMCIgeT0iNDYuNSIgc3Ryb2tlPSJub25lIiBkYXRhLW5hbWU9IlVzdWFyaW8iIGRhdGEtY29tcGFydG1lbnQ9IjEiPitlbWFpbDogc3RyaW5nPC90ZXh0PgoJCQkJCQkJCTx0ZXh0IHg9IjAuMCIgeT0iNjIuNyIgc3Ryb2tlPSJub25lIiBkYXRhLW5hbWU9IlVzdWFyaW8iIGRhdGEtY29tcGFydG1lbnQ9IjEiPitzZW5oYT86IHN0cmluZzwvdGV4dD4KCQkJCQkJCQk8dGV4dCB4PSIwLjAiIHk9Ijc4LjkiIHN0cm9rZT0ibm9uZSIgZGF0YS1uYW1lPSJVc3VhcmlvIiBkYXRhLWNvbXBhcnRtZW50PSIxIj4rdGlwbzogUGVyZmlsPC90ZXh0PgoJCQkJCQkJCQoJCQkJCQkJPC9nPgoJCQkJCQk8L2c+CgkJCQkJCTxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE4NjgsIDEzNykiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2EiIGZvbnQtc2l6ZT0iMTJwdCIgZm9udC13ZWlnaHQ9Im5vcm1hbCIgZm9udC1zdHlsZT0ibm9ybWFsIiBkYXRhLW5hbWU9IlVzdWFyaW8iIGRhdGEtY29tcGFydG1lbnQ9IjIiPgoJCQkJCQkJPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOCwgOCkiIGZpbGw9IiMzMzMyMkUiIGRhdGEtbmFtZT0iVXN1YXJpbyIgZGF0YS1jb21wYXJ0bWVudD0iMiI+CgkJCQkJCQkJCgkJCQkJCQk8L2c+CgkJCQkJCTwvZz4KCQkJCQk8L2c+CgkJCQkJPGcgZGF0YS1uYW1lPSJVc3VhcmlvQXV0ZW50aWNhZG8iPgoJCQkJCQk8ZyBmaWxsPSJsaWdodGJsdWUiIHN0cm9rZT0iIzMzMzIyRSIgZGF0YS1uYW1lPSJVc3VhcmlvQXV0ZW50aWNhZG8iPgoJCQkJCQkJPHJlY3QgeD0iMjA0Ny4wIiB5PSIzMi41IiBoZWlnaHQ9Ijg4LjAiIHdpZHRoPSIxNzEuMCIgZGF0YS1uYW1lPSJVc3VhcmlvQXV0ZW50aWNhZG8iPjwvcmVjdD4KCQkJCQkJCTxwYXRoIGQ9Ik0yMDQ3LjAgNjQuNSBMMjIxOC4wIDY0LjUiIGZpbGw9Im5vbmUiIGRhdGEtbmFtZT0iVXN1YXJpb0F1dGVudGljYWRvIj48L3BhdGg+CgkJCQkJCQk8cGF0aCBkPSJNMjA0Ny4wIDExMi41IEwyMjE4LjAgMTEyLjUiIGZpbGw9Im5vbmUiIGRhdGEtbmFtZT0iVXN1YXJpb0F1dGVudGljYWRvIj48L3BhdGg+CgkJCQkJCTwvZz4KCQkJCQkJPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjA0NywgMzIuNSkiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2EiIGZvbnQtc2l6ZT0iMTJwdCIgZm9udC13ZWlnaHQ9Im5vcm1hbCIgZm9udC1zdHlsZT0ibm9ybWFsIiBkYXRhLW5hbWU9IlVzdWFyaW9BdXRlbnRpY2FkbyIgZGF0YS1jb21wYXJ0bWVudD0iMCI+CgkJCQkJCQk8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4LCA4KSIgZmlsbD0iIzMzMzIyRSIgdGV4dC1hbGlnbj0iY2VudGVyIiBkYXRhLW5hbWU9IlVzdWFyaW9BdXRlbnRpY2FkbyIgZGF0YS1jb21wYXJ0bWVudD0iMCI+CgkJCQkJCQkJPHRleHQgeD0iNzcuNSIgeT0iMTQuMSIgc3Ryb2tlPSJub25lIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkYXRhLW5hbWU9IlVzdWFyaW9BdXRlbnRpY2FkbyIgZGF0YS1jb21wYXJ0bWVudD0iMCI+VXN1YXJpb0F1dGVudGljYWRvPC90ZXh0PgoJCQkJCQkJCQoJCQkJCQkJPC9nPgoJCQkJCQk8L2c+CgkJCQkJCTxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIwNDcsIDY0LjUpIiBmb250LWZhbWlseT0iSGVsdmV0aWNhIiBmb250LXNpemU9IjEycHQiIGZvbnQtd2VpZ2h0PSJub3JtYWwiIGZvbnQtc3R5bGU9Im5vcm1hbCIgZGF0YS1uYW1lPSJVc3VhcmlvQXV0ZW50aWNhZG8iIGRhdGEtY29tcGFydG1lbnQ9IjEiPgoJCQkJCQkJPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOCwgOCkiIGZpbGw9IiMzMzMyMkUiIHRleHQtYWxpZ249ImxlZnQiIGRhdGEtbmFtZT0iVXN1YXJpb0F1dGVudGljYWRvIiBkYXRhLWNvbXBhcnRtZW50PSIxIj4KCQkJCQkJCQk8dGV4dCB4PSIwLjAiIHk9IjE0LjEiIHN0cm9rZT0ibm9uZSIgZGF0YS1uYW1lPSJVc3VhcmlvQXV0ZW50aWNhZG8iIGRhdGEtY29tcGFydG1lbnQ9IjEiPitpZDogbnVtYmVyPC90ZXh0PgoJCQkJCQkJCTx0ZXh0IHg9IjAuMCIgeT0iMzAuMyIgc3Ryb2tlPSJub25lIiBkYXRhLW5hbWU9IlVzdWFyaW9BdXRlbnRpY2FkbyIgZGF0YS1jb21wYXJ0bWVudD0iMSI+K3RpcG86IFBlcmZpbDwvdGV4dD4KCQkJCQkJCQkKCQkJCQkJCTwvZz4KCQkJCQkJPC9nPgoJCQkJCQk8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMDQ3LCAxMTIuNSkiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2EiIGZvbnQtc2l6ZT0iMTJwdCIgZm9udC13ZWlnaHQ9Im5vcm1hbCIgZm9udC1zdHlsZT0ibm9ybWFsIiBkYXRhLW5hbWU9IlVzdWFyaW9BdXRlbnRpY2FkbyIgZGF0YS1jb21wYXJ0bWVudD0iMiI+CgkJCQkJCQk8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4LCA4KSIgZmlsbD0iIzMzMzIyRSIgZGF0YS1uYW1lPSJVc3VhcmlvQXV0ZW50aWNhZG8iIGRhdGEtY29tcGFydG1lbnQ9IjIiPgoJCQkJCQkJCQoJCQkJCQkJPC9nPgoJCQkJCQk8L2c+CgkJCQkJPC9nPgoJCQkJCTxnIGRhdGEtbmFtZT0iU2FsYSI+CgkJCQkJCTxnIGZpbGw9ImxpZ2h0Ymx1ZSIgc3Ryb2tlPSIjMzMzMjJFIiBkYXRhLW5hbWU9IlNhbGEiPgoJCQkJCQkJPHJlY3QgeD0iMjI1OC4wIiB5PSIwLjAiIGhlaWdodD0iMTUzLjAiIHdpZHRoPSIyMTUuMCIgZGF0YS1uYW1lPSJTYWxhIj48L3JlY3Q+CgkJCQkJCQk8cGF0aCBkPSJNMjI1OC4wIDMyLjAgTDI0NzMuMCAzMi4wIiBmaWxsPSJub25lIiBkYXRhLW5hbWU9IlNhbGEiPjwvcGF0aD4KCQkJCQkJCTxwYXRoIGQ9Ik0yMjU4LjAgMTQ1LjAgTDI0NzMuMCAxNDUuMCIgZmlsbD0ibm9uZSIgZGF0YS1uYW1lPSJTYWxhIj48L3BhdGg+CgkJCQkJCTwvZz4KCQkJCQkJPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjI1OCwgMCkiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2EiIGZvbnQtc2l6ZT0iMTJwdCIgZm9udC13ZWlnaHQ9Im5vcm1hbCIgZm9udC1zdHlsZT0ibm9ybWFsIiBkYXRhLW5hbWU9IlNhbGEiIGRhdGEtY29tcGFydG1lbnQ9IjAiPgoJCQkJCQkJPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOCwgOCkiIGZpbGw9IiMzMzMyMkUiIHRleHQtYWxpZ249ImNlbnRlciIgZGF0YS1uYW1lPSJTYWxhIiBkYXRhLWNvbXBhcnRtZW50PSIwIj4KCQkJCQkJCQk8dGV4dCB4PSI5OS41IiB5PSIxNC4xIiBzdHJva2U9Im5vbmUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRhdGEtbmFtZT0iU2FsYSIgZGF0YS1jb21wYXJ0bWVudD0iMCI+U2FsYTwvdGV4dD4KCQkJCQkJCQkKCQkJCQkJCTwvZz4KCQkJCQkJPC9nPgoJCQkJCQk8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMjU4LCAzMikiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2EiIGZvbnQtc2l6ZT0iMTJwdCIgZm9udC13ZWlnaHQ9Im5vcm1hbCIgZm9udC1zdHlsZT0ibm9ybWFsIiBkYXRhLW5hbWU9IlNhbGEiIGRhdGEtY29tcGFydG1lbnQ9IjEiPgoJCQkJCQkJPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOCwgOCkiIGZpbGw9IiMzMzMyMkUiIHRleHQtYWxpZ249ImxlZnQiIGRhdGEtbmFtZT0iU2FsYSIgZGF0YS1jb21wYXJ0bWVudD0iMSI+CgkJCQkJCQkJPHRleHQgeD0iMC4wIiB5PSIxNC4xIiBzdHJva2U9Im5vbmUiIGRhdGEtbmFtZT0iU2FsYSIgZGF0YS1jb21wYXJ0bWVudD0iMSI+K2lkOiBudW1iZXI8L3RleHQ+CgkJCQkJCQkJPHRleHQgeD0iMC4wIiB5PSIzMC4zIiBzdHJva2U9Im5vbmUiIGRhdGEtbmFtZT0iU2FsYSIgZGF0YS1jb21wYXJ0bWVudD0iMSI+K25vbWU6IHN0cmluZzwvdGV4dD4KCQkJCQkJCQk8dGV4dCB4PSIwLjAiIHk9IjQ2LjUiIHN0cm9rZT0ibm9uZSIgZGF0YS1uYW1lPSJTYWxhIiBkYXRhLWNvbXBhcnRtZW50PSIxIj4rZGVzY3JpY2FvOiBzdHJpbmcgfCBudWxsPC90ZXh0PgoJCQkJCQkJCTx0ZXh0IHg9IjAuMCIgeT0iNjIuNyIgc3Ryb2tlPSJub25lIiBkYXRhLW5hbWU9IlNhbGEiIGRhdGEtY29tcGFydG1lbnQ9IjEiPithdHJpYnV0b3M6IHN0cmluZyB8IG51bGw8L3RleHQ+CgkJCQkJCQkJPHRleHQgeD0iMC4wIiB5PSI3OC45IiBzdHJva2U9Im5vbmUiIGRhdGEtbmFtZT0iU2FsYSIgZGF0YS1jb21wYXJ0bWVudD0iMSI+K3ZhbG9yX2hvcmE6IG51bWJlcjwvdGV4dD4KCQkJCQkJCQk8dGV4dCB4PSIwLjAiIHk9Ijk1LjEiIHN0cm9rZT0ibm9uZSIgZGF0YS1uYW1lPSJTYWxhIiBkYXRhLWNvbXBhcnRtZW50PSIxIj4raW1hZ2VtX3VybDogc3RyaW5nIHwgbnVsbDwvdGV4dD4KCQkJCQkJCQkKCQkJCQkJCTwvZz4KCQkJCQkJPC9nPgoJCQkJCQk8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMjU4LCAxNDUpIiBmb250LWZhbWlseT0iSGVsdmV0aWNhIiBmb250LXNpemU9IjEycHQiIGZvbnQtd2VpZ2h0PSJub3JtYWwiIGZvbnQtc3R5bGU9Im5vcm1hbCIgZGF0YS1uYW1lPSJTYWxhIiBkYXRhLWNvbXBhcnRtZW50PSIyIj4KCQkJCQkJCTxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDgsIDgpIiBmaWxsPSIjMzMzMjJFIiBkYXRhLW5hbWU9IlNhbGEiIGRhdGEtY29tcGFydG1lbnQ9IjIiPgoJCQkJCQkJCQoJCQkJCQkJPC9nPgoJCQkJCQk8L2c+CgkJCQkJPC9nPgoJCQkJCTxnIGRhdGEtbmFtZT0iUmVzZXJ2YSI+CgkJCQkJCTxnIGZpbGw9ImxpZ2h0Ymx1ZSIgc3Ryb2tlPSIjMzMzMjJFIiBkYXRhLW5hbWU9IlJlc2VydmEiPgoJCQkJCQkJPHJlY3QgeD0iMjUxMy4wIiB5PSIwLjAiIGhlaWdodD0iMTUzLjAiIHdpZHRoPSIxNzkuMCIgZGF0YS1uYW1lPSJSZXNlcnZhIj48L3JlY3Q+CgkJCQkJCQk8cGF0aCBkPSJNMjUxMy4wIDMyLjAgTDI2OTIuMCAzMi4wIiBmaWxsPSJub25lIiBkYXRhLW5hbWU9IlJlc2VydmEiPjwvcGF0aD4KCQkJCQkJCTxwYXRoIGQ9Ik0yNTEzLjAgMTQ1LjAgTDI2OTIuMCAxNDUuMCIgZmlsbD0ibm9uZSIgZGF0YS1uYW1lPSJSZXNlcnZhIj48L3BhdGg+CgkJCQkJCTwvZz4KCQkJCQkJPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjUxMywgMCkiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2EiIGZvbnQtc2l6ZT0iMTJwdCIgZm9udC13ZWlnaHQ9Im5vcm1hbCIgZm9udC1zdHlsZT0ibm9ybWFsIiBkYXRhLW5hbWU9IlJlc2VydmEiIGRhdGEtY29tcGFydG1lbnQ9IjAiPgoJCQkJCQkJPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOCwgOCkiIGZpbGw9IiMzMzMyMkUiIHRleHQtYWxpZ249ImNlbnRlciIgZGF0YS1uYW1lPSJSZXNlcnZhIiBkYXRhLWNvbXBhcnRtZW50PSIwIj4KCQkJCQkJCQk8dGV4dCB4PSI4MS41IiB5PSIxNC4xIiBzdHJva2U9Im5vbmUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRhdGEtbmFtZT0iUmVzZXJ2YSIgZGF0YS1jb21wYXJ0bWVudD0iMCI+UmVzZXJ2YTwvdGV4dD4KCQkJCQkJCQkKCQkJCQkJCTwvZz4KCQkJCQkJPC9nPgoJCQkJCQk8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNTEzLCAzMikiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2EiIGZvbnQtc2l6ZT0iMTJwdCIgZm9udC13ZWlnaHQ9Im5vcm1hbCIgZm9udC1zdHlsZT0ibm9ybWFsIiBkYXRhLW5hbWU9IlJlc2VydmEiIGRhdGEtY29tcGFydG1lbnQ9IjEiPgoJCQkJCQkJPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOCwgOCkiIGZpbGw9IiMzMzMyMkUiIHRleHQtYWxpZ249ImxlZnQiIGRhdGEtbmFtZT0iUmVzZXJ2YSIgZGF0YS1jb21wYXJ0bWVudD0iMSI+CgkJCQkJCQkJPHRleHQgeD0iMC4wIiB5PSIxNC4xIiBzdHJva2U9Im5vbmUiIGRhdGEtbmFtZT0iUmVzZXJ2YSIgZGF0YS1jb21wYXJ0bWVudD0iMSI+K2lkOiBudW1iZXI8L3RleHQ+CgkJCQkJCQkJPHRleHQgeD0iMC4wIiB5PSIzMC4zIiBzdHJva2U9Im5vbmUiIGRhdGEtbmFtZT0iUmVzZXJ2YSIgZGF0YS1jb21wYXJ0bWVudD0iMSI+K3VzdWFyaW9faWQ6IG51bWJlcjwvdGV4dD4KCQkJCQkJCQk8dGV4dCB4PSIwLjAiIHk9IjQ2LjUiIHN0cm9rZT0ibm9uZSIgZGF0YS1uYW1lPSJSZXNlcnZhIiBkYXRhLWNvbXBhcnRtZW50PSIxIj4rc2FsYV9pZDogbnVtYmVyPC90ZXh0PgoJCQkJCQkJCTx0ZXh0IHg9IjAuMCIgeT0iNjIuNyIgc3Ryb2tlPSJub25lIiBkYXRhLW5hbWU9IlJlc2VydmEiIGRhdGEtY29tcGFydG1lbnQ9IjEiPitkYXRhOiBzdHJpbmc8L3RleHQ+CgkJCQkJCQkJPHRleHQgeD0iMC4wIiB5PSI3OC45IiBzdHJva2U9Im5vbmUiIGRhdGEtbmFtZT0iUmVzZXJ2YSIgZGF0YS1jb21wYXJ0bWVudD0iMSI+K2hvcmE6IG51bWJlcjwvdGV4dD4KCQkJCQkJCQk8dGV4dCB4PSIwLjAiIHk9Ijk1LjEiIHN0cm9rZT0ibm9uZSIgZGF0YS1uYW1lPSJSZXNlcnZhIiBkYXRhLWNvbXBhcnRtZW50PSIxIj4rdmFsb3I6IG51bWJlcjwvdGV4dD4KCQkJCQkJCQkKCQkJCQkJCTwvZz4KCQkJCQkJPC9nPgoJCQkJCQk8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNTEzLCAxNDUpIiBmb250LWZhbWlseT0iSGVsdmV0aWNhIiBmb250LXNpemU9IjEycHQiIGZvbnQtd2VpZ2h0PSJub3JtYWwiIGZvbnQtc3R5bGU9Im5vcm1hbCIgZGF0YS1uYW1lPSJSZXNlcnZhIiBkYXRhLWNvbXBhcnRtZW50PSIyIj4KCQkJCQkJCTxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDgsIDgpIiBmaWxsPSIjMzMzMjJFIiBkYXRhLW5hbWU9IlJlc2VydmEiIGRhdGEtY29tcGFydG1lbnQ9IjIiPgoJCQkJCQkJCQoJCQkJCQkJPC9nPgoJCQkJCQk8L2c+CgkJCQkJPC9nPgoJCQkJCTxnIGRhdGEtbmFtZT0iUmVzZXJ2YUxpc3RhZGEiPgoJCQkJCQk8ZyBmaWxsPSJsaWdodGJsdWUiIHN0cm9rZT0iIzMzMzIyRSIgZGF0YS1uYW1lPSJSZXNlcnZhTGlzdGFkYSI+CgkJCQkJCQk8cmVjdCB4PSIyNTAyLjAiIHk9IjE5My4wIiBoZWlnaHQ9IjEwNS4wIiB3aWR0aD0iMjAxLjAiIGRhdGEtbmFtZT0iUmVzZXJ2YUxpc3RhZGEiPjwvcmVjdD4KCQkJCQkJCTxwYXRoIGQ9Ik0yNTAyLjAgMjI1LjAgTDI3MDMuMCAyMjUuMCIgZmlsbD0ibm9uZSIgZGF0YS1uYW1lPSJSZXNlcnZhTGlzdGFkYSI+PC9wYXRoPgoJCQkJCQkJPHBhdGggZD0iTTI1MDIuMCAyOTAuMCBMMjcwMy4wIDI5MC4wIiBmaWxsPSJub25lIiBkYXRhLW5hbWU9IlJlc2VydmFMaXN0YWRhIj48L3BhdGg+CgkJCQkJCTwvZz4KCQkJCQkJPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjUwMiwgMTkzKSIgZm9udC1mYW1pbHk9IkhlbHZldGljYSIgZm9udC1zaXplPSIxMnB0IiBmb250LXdlaWdodD0ibm9ybWFsIiBmb250LXN0eWxlPSJub3JtYWwiIGRhdGEtbmFtZT0iUmVzZXJ2YUxpc3RhZGEiIGRhdGEtY29tcGFydG1lbnQ9IjAiPgoJCQkJCQkJPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOCwgOCkiIGZpbGw9IiMzMzMyMkUiIHRleHQtYWxpZ249ImNlbnRlciIgZGF0YS1uYW1lPSJSZXNlcnZhTGlzdGFkYSIgZGF0YS1jb21wYXJ0bWVudD0iMCI+CgkJCQkJCQkJPHRleHQgeD0iOTIuNSIgeT0iMTQuMSIgc3Ryb2tlPSJub25lIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkYXRhLW5hbWU9IlJlc2VydmFMaXN0YWRhIiBkYXRhLWNvbXBhcnRtZW50PSIwIj5SZXNlcnZhTGlzdGFkYTwvdGV4dD4KCQkJCQkJCQkKCQkJCQkJCTwvZz4KCQkJCQkJPC9nPgoJCQkJCQk8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNTAyLCAyMjUpIiBmb250LWZhbWlseT0iSGVsdmV0aWNhIiBmb250LXNpemU9IjEycHQiIGZvbnQtd2VpZ2h0PSJub3JtYWwiIGZvbnQtc3R5bGU9Im5vcm1hbCIgZGF0YS1uYW1lPSJSZXNlcnZhTGlzdGFkYSIgZGF0YS1jb21wYXJ0bWVudD0iMSI+CgkJCQkJCQk8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4LCA4KSIgZmlsbD0iIzMzMzIyRSIgdGV4dC1hbGlnbj0ibGVmdCIgZGF0YS1uYW1lPSJSZXNlcnZhTGlzdGFkYSIgZGF0YS1jb21wYXJ0bWVudD0iMSI+CgkJCQkJCQkJPHRleHQgeD0iMC4wIiB5PSIxNC4xIiBzdHJva2U9Im5vbmUiIGRhdGEtbmFtZT0iUmVzZXJ2YUxpc3RhZGEiIGRhdGEtY29tcGFydG1lbnQ9IjEiPitzYWxhX25vbWU6IHN0cmluZzwvdGV4dD4KCQkJCQkJCQk8dGV4dCB4PSIwLjAiIHk9IjMwLjMiIHN0cm9rZT0ibm9uZSIgZGF0YS1uYW1lPSJSZXNlcnZhTGlzdGFkYSIgZGF0YS1jb21wYXJ0bWVudD0iMSI+K3VzdWFyaW9fbm9tZTogc3RyaW5nPC90ZXh0PgoJCQkJCQkJCTx0ZXh0IHg9IjAuMCIgeT0iNDYuNSIgc3Ryb2tlPSJub25lIiBkYXRhLW5hbWU9IlJlc2VydmFMaXN0YWRhIiBkYXRhLWNvbXBhcnRtZW50PSIxIj4rdXN1YXJpb19lbWFpbD86IHN0cmluZzwvdGV4dD4KCQkJCQkJCQkKCQkJCQkJCTwvZz4KCQkJCQkJPC9nPgoJCQkJCQk8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNTAyLCAyOTApIiBmb250LWZhbWlseT0iSGVsdmV0aWNhIiBmb250LXNpemU9IjEycHQiIGZvbnQtd2VpZ2h0PSJub3JtYWwiIGZvbnQtc3R5bGU9Im5vcm1hbCIgZGF0YS1uYW1lPSJSZXNlcnZhTGlzdGFkYSIgZGF0YS1jb21wYXJ0bWVudD0iMiI+CgkJCQkJCQk8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4LCA4KSIgZmlsbD0iIzMzMzIyRSIgZGF0YS1uYW1lPSJSZXNlcnZhTGlzdGFkYSIgZGF0YS1jb21wYXJ0bWVudD0iMiI+CgkJCQkJCQkJCgkJCQkJCQk8L2c+CgkJCQkJCTwvZz4KCQkJCQk8L2c+CgkJCQkJPGcgZGF0YS1uYW1lPSJTYWxhSW5wdXQiPgoJCQkJCQk8ZyBmaWxsPSJsaWdodGJsdWUiIHN0cm9rZT0iIzMzMzIyRSIgZGF0YS1uYW1lPSJTYWxhSW5wdXQiPgoJCQkJCQkJPHJlY3QgeD0iMjczMi4wIiB5PSI4LjAiIGhlaWdodD0iMTM3LjAiIHdpZHRoPSIyNDAuMCIgZGF0YS1uYW1lPSJTYWxhSW5wdXQiPjwvcmVjdD4KCQkJCQkJCTxwYXRoIGQ9Ik0yNzMyLjAgNDAuMCBMMjk3Mi4wIDQwLjAiIGZpbGw9Im5vbmUiIGRhdGEtbmFtZT0iU2FsYUlucHV0Ij48L3BhdGg+CgkJCQkJCQk8cGF0aCBkPSJNMjczMi4wIDEzNy4wIEwyOTcyLjAgMTM3LjAiIGZpbGw9Im5vbmUiIGRhdGEtbmFtZT0iU2FsYUlucHV0Ij48L3BhdGg+CgkJCQkJCTwvZz4KCQkJCQkJPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjczMiwgOCkiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2EiIGZvbnQtc2l6ZT0iMTJwdCIgZm9udC13ZWlnaHQ9Im5vcm1hbCIgZm9udC1zdHlsZT0ibm9ybWFsIiBkYXRhLW5hbWU9IlNhbGFJbnB1dCIgZGF0YS1jb21wYXJ0bWVudD0iMCI+CgkJCQkJCQk8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4LCA4KSIgZmlsbD0iIzMzMzIyRSIgdGV4dC1hbGlnbj0iY2VudGVyIiBkYXRhLW5hbWU9IlNhbGFJbnB1dCIgZGF0YS1jb21wYXJ0bWVudD0iMCI+CgkJCQkJCQkJPHRleHQgeD0iMTEyLjAiIHk9IjE0LjEiIHN0cm9rZT0ibm9uZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZGF0YS1uYW1lPSJTYWxhSW5wdXQiIGRhdGEtY29tcGFydG1lbnQ9IjAiPlNhbGFJbnB1dDwvdGV4dD4KCQkJCQkJCQkKCQkJCQkJCTwvZz4KCQkJCQkJPC9nPgoJCQkJCQk8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNzMyLCA0MCkiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2EiIGZvbnQtc2l6ZT0iMTJwdCIgZm9udC13ZWlnaHQ9Im5vcm1hbCIgZm9udC1zdHlsZT0ibm9ybWFsIiBkYXRhLW5hbWU9IlNhbGFJbnB1dCIgZGF0YS1jb21wYXJ0bWVudD0iMSI+CgkJCQkJCQk8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4LCA4KSIgZmlsbD0iIzMzMzIyRSIgdGV4dC1hbGlnbj0ibGVmdCIgZGF0YS1uYW1lPSJTYWxhSW5wdXQiIGRhdGEtY29tcGFydG1lbnQ9IjEiPgoJCQkJCQkJCTx0ZXh0IHg9IjAuMCIgeT0iMTQuMSIgc3Ryb2tlPSJub25lIiBkYXRhLW5hbWU9IlNhbGFJbnB1dCIgZGF0YS1jb21wYXJ0bWVudD0iMSI+K25vbWU6IHN0cmluZzwvdGV4dD4KCQkJCQkJCQk8dGV4dCB4PSIwLjAiIHk9IjMwLjMiIHN0cm9rZT0ibm9uZSIgZGF0YS1uYW1lPSJTYWxhSW5wdXQiIGRhdGEtY29tcGFydG1lbnQ9IjEiPitkZXNjcmljYW8/OiBzdHJpbmcgfCBudWxsPC90ZXh0PgoJCQkJCQkJCTx0ZXh0IHg9IjAuMCIgeT0iNDYuNSIgc3Ryb2tlPSJub25lIiBkYXRhLW5hbWU9IlNhbGFJbnB1dCIgZGF0YS1jb21wYXJ0bWVudD0iMSI+K2F0cmlidXRvcz86IHN0cmluZyB8IG51bGw8L3RleHQ+CgkJCQkJCQkJPHRleHQgeD0iMC4wIiB5PSI2Mi43IiBzdHJva2U9Im5vbmUiIGRhdGEtbmFtZT0iU2FsYUlucHV0IiBkYXRhLWNvbXBhcnRtZW50PSIxIj4rdmFsb3JfaG9yYTogc3RyaW5nIHwgbnVtYmVyPC90ZXh0PgoJCQkJCQkJCTx0ZXh0IHg9IjAuMCIgeT0iNzguOSIgc3Ryb2tlPSJub25lIiBkYXRhLW5hbWU9IlNhbGFJbnB1dCIgZGF0YS1jb21wYXJ0bWVudD0iMSI+K2ltYWdlbV91cmw/OiBzdHJpbmcgfCBudWxsPC90ZXh0PgoJCQkJCQkJCQoJCQkJCQkJPC9nPgoJCQkJCQk8L2c+CgkJCQkJCTxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI3MzIsIDEzNykiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2EiIGZvbnQtc2l6ZT0iMTJwdCIgZm9udC13ZWlnaHQ9Im5vcm1hbCIgZm9udC1zdHlsZT0ibm9ybWFsIiBkYXRhLW5hbWU9IlNhbGFJbnB1dCIgZGF0YS1jb21wYXJ0bWVudD0iMiI+CgkJCQkJCQk8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4LCA4KSIgZmlsbD0iIzMzMzIyRSIgZGF0YS1uYW1lPSJTYWxhSW5wdXQiIGRhdGEtY29tcGFydG1lbnQ9IjIiPgoJCQkJCQkJCQoJCQkJCQkJPC9nPgoJCQkJCQk8L2c+CgkJCQkJPC9nPgoJCQkJCTxnIGRhdGEtbmFtZT0iUmVzZXJ2YUlucHV0Ij4KCQkJCQkJPGcgZmlsbD0ibGlnaHRibHVlIiBzdHJva2U9IiMzMzMyMkUiIGRhdGEtbmFtZT0iUmVzZXJ2YUlucHV0Ij4KCQkJCQkJCTxyZWN0IHg9IjMwMTIuMCIgeT0iMjQuMCIgaGVpZ2h0PSIxMDUuMCIgd2lkdGg9IjE5MS4wIiBkYXRhLW5hbWU9IlJlc2VydmFJbnB1dCI+PC9yZWN0PgoJCQkJCQkJPHBhdGggZD0iTTMwMTIuMCA1Ni4wIEwzMjAzLjAgNTYuMCIgZmlsbD0ibm9uZSIgZGF0YS1uYW1lPSJSZXNlcnZhSW5wdXQiPjwvcGF0aD4KCQkJCQkJCTxwYXRoIGQ9Ik0zMDEyLjAgMTIxLjAgTDMyMDMuMCAxMjEuMCIgZmlsbD0ibm9uZSIgZGF0YS1uYW1lPSJSZXNlcnZhSW5wdXQiPjwvcGF0aD4KCQkJCQkJPC9nPgoJCQkJCQk8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMDEyLCAyNCkiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2EiIGZvbnQtc2l6ZT0iMTJwdCIgZm9udC13ZWlnaHQ9Im5vcm1hbCIgZm9udC1zdHlsZT0ibm9ybWFsIiBkYXRhLW5hbWU9IlJlc2VydmFJbnB1dCIgZGF0YS1jb21wYXJ0bWVudD0iMCI+CgkJCQkJCQk8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4LCA4KSIgZmlsbD0iIzMzMzIyRSIgdGV4dC1hbGlnbj0iY2VudGVyIiBkYXRhLW5hbWU9IlJlc2VydmFJbnB1dCIgZGF0YS1jb21wYXJ0bWVudD0iMCI+CgkJCQkJCQkJPHRleHQgeD0iODcuNSIgeT0iMTQuMSIgc3Ryb2tlPSJub25lIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkYXRhLW5hbWU9IlJlc2VydmFJbnB1dCIgZGF0YS1jb21wYXJ0bWVudD0iMCI+UmVzZXJ2YUlucHV0PC90ZXh0PgoJCQkJCQkJCQoJCQkJCQkJPC9nPgoJCQkJCQk8L2c+CgkJCQkJCTxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMwMTIsIDU2KSIgZm9udC1mYW1pbHk9IkhlbHZldGljYSIgZm9udC1zaXplPSIxMnB0IiBmb250LXdlaWdodD0ibm9ybWFsIiBmb250LXN0eWxlPSJub3JtYWwiIGRhdGEtbmFtZT0iUmVzZXJ2YUlucHV0IiBkYXRhLWNvbXBhcnRtZW50PSIxIj4KCQkJCQkJCTxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDgsIDgpIiBmaWxsPSIjMzMzMjJFIiB0ZXh0LWFsaWduPSJsZWZ0IiBkYXRhLW5hbWU9IlJlc2VydmFJbnB1dCIgZGF0YS1jb21wYXJ0bWVudD0iMSI+CgkJCQkJCQkJPHRleHQgeD0iMC4wIiB5PSIxNC4xIiBzdHJva2U9Im5vbmUiIGRhdGEtbmFtZT0iUmVzZXJ2YUlucHV0IiBkYXRhLWNvbXBhcnRtZW50PSIxIj4rc2FsYV9pZDogSWQ8L3RleHQ+CgkJCQkJCQkJPHRleHQgeD0iMC4wIiB5PSIzMC4zIiBzdHJva2U9Im5vbmUiIGRhdGEtbmFtZT0iUmVzZXJ2YUlucHV0IiBkYXRhLWNvbXBhcnRtZW50PSIxIj4rZGF0YTogc3RyaW5nPC90ZXh0PgoJCQkJCQkJCTx0ZXh0IHg9IjAuMCIgeT0iNDYuNSIgc3Ryb2tlPSJub25lIiBkYXRhLW5hbWU9IlJlc2VydmFJbnB1dCIgZGF0YS1jb21wYXJ0bWVudD0iMSI+K2hvcmE6IHN0cmluZyB8IG51bWJlcjwvdGV4dD4KCQkJCQkJCQkKCQkJCQkJCTwvZz4KCQkJCQkJPC9nPgoJCQkJCQk8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMDEyLCAxMjEpIiBmb250LWZhbWlseT0iSGVsdmV0aWNhIiBmb250LXNpemU9IjEycHQiIGZvbnQtd2VpZ2h0PSJub3JtYWwiIGZvbnQtc3R5bGU9Im5vcm1hbCIgZGF0YS1uYW1lPSJSZXNlcnZhSW5wdXQiIGRhdGEtY29tcGFydG1lbnQ9IjIiPgoJCQkJCQkJPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOCwgOCkiIGZpbGw9IiMzMzMyMkUiIGRhdGEtbmFtZT0iUmVzZXJ2YUlucHV0IiBkYXRhLWNvbXBhcnRtZW50PSIyIj4KCQkJCQkJCQkKCQkJCQkJCTwvZz4KCQkJCQkJPC9nPgoJCQkJCTwvZz4KCQkJCQk8ZyBkYXRhLW5hbWU9IkNvbnN1bHRhUmVzZXJ2YXMiPgoJCQkJCQk8ZyBmaWxsPSJsaWdodGJsdWUiIHN0cm9rZT0iIzMzMzIyRSIgZGF0YS1uYW1lPSJDb25zdWx0YVJlc2VydmFzIj4KCQkJCQkJCTxyZWN0IHg9IjMyNDMuMCIgeT0iMTYuMCIgaGVpZ2h0PSIxMjEuMCIgd2lkdGg9IjE3MC4wIiBkYXRhLW5hbWU9IkNvbnN1bHRhUmVzZXJ2YXMiPjwvcmVjdD4KCQkJCQkJCTxwYXRoIGQ9Ik0zMjQzLjAgNDguMCBMMzQxMy4wIDQ4LjAiIGZpbGw9Im5vbmUiIGRhdGEtbmFtZT0iQ29uc3VsdGFSZXNlcnZhcyI+PC9wYXRoPgoJCQkJCQkJPHBhdGggZD0iTTMyNDMuMCAxMjkuMCBMMzQxMy4wIDEyOS4wIiBmaWxsPSJub25lIiBkYXRhLW5hbWU9IkNvbnN1bHRhUmVzZXJ2YXMiPjwvcGF0aD4KCQkJCQkJPC9nPgoJCQkJCQk8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMjQzLCAxNikiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2EiIGZvbnQtc2l6ZT0iMTJwdCIgZm9udC13ZWlnaHQ9Im5vcm1hbCIgZm9udC1zdHlsZT0ibm9ybWFsIiBkYXRhLW5hbWU9IkNvbnN1bHRhUmVzZXJ2YXMiIGRhdGEtY29tcGFydG1lbnQ9IjAiPgoJCQkJCQkJPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOCwgOCkiIGZpbGw9IiMzMzMyMkUiIHRleHQtYWxpZ249ImNlbnRlciIgZGF0YS1uYW1lPSJDb25zdWx0YVJlc2VydmFzIiBkYXRhLWNvbXBhcnRtZW50PSIwIj4KCQkJCQkJCQk8dGV4dCB4PSI3Ny4wIiB5PSIxNC4xIiBzdHJva2U9Im5vbmUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRhdGEtbmFtZT0iQ29uc3VsdGFSZXNlcnZhcyIgZGF0YS1jb21wYXJ0bWVudD0iMCI+Q29uc3VsdGFSZXNlcnZhczwvdGV4dD4KCQkJCQkJCQkKCQkJCQkJCTwvZz4KCQkJCQkJPC9nPgoJCQkJCQk8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMjQzLCA0OCkiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2EiIGZvbnQtc2l6ZT0iMTJwdCIgZm9udC13ZWlnaHQ9Im5vcm1hbCIgZm9udC1zdHlsZT0ibm9ybWFsIiBkYXRhLW5hbWU9IkNvbnN1bHRhUmVzZXJ2YXMiIGRhdGEtY29tcGFydG1lbnQ9IjEiPgoJCQkJCQkJPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOCwgOCkiIGZpbGw9IiMzMzMyMkUiIHRleHQtYWxpZ249ImxlZnQiIGRhdGEtbmFtZT0iQ29uc3VsdGFSZXNlcnZhcyIgZGF0YS1jb21wYXJ0bWVudD0iMSI+CgkJCQkJCQkJPHRleHQgeD0iMC4wIiB5PSIxNC4xIiBzdHJva2U9Im5vbmUiIGRhdGEtbmFtZT0iQ29uc3VsdGFSZXNlcnZhcyIgZGF0YS1jb21wYXJ0bWVudD0iMSI+K3VzdWFyaW9JZDogbnVtYmVyPC90ZXh0PgoJCQkJCQkJCTx0ZXh0IHg9IjAuMCIgeT0iMzAuMyIgc3Ryb2tlPSJub25lIiBkYXRhLW5hbWU9IkNvbnN1bHRhUmVzZXJ2YXMiIGRhdGEtY29tcGFydG1lbnQ9IjEiPit0aXBvOiBQZXJmaWw8L3RleHQ+CgkJCQkJCQkJPHRleHQgeD0iMC4wIiB5PSI0Ni41IiBzdHJva2U9Im5vbmUiIGRhdGEtbmFtZT0iQ29uc3VsdGFSZXNlcnZhcyIgZGF0YS1jb21wYXJ0bWVudD0iMSI+K3NhbGFJZD86IG51bWJlcjwvdGV4dD4KCQkJCQkJCQk8dGV4dCB4PSIwLjAiIHk9IjYyLjciIHN0cm9rZT0ibm9uZSIgZGF0YS1uYW1lPSJDb25zdWx0YVJlc2VydmFzIiBkYXRhLWNvbXBhcnRtZW50PSIxIj4rZGF0YT86IHN0cmluZzwvdGV4dD4KCQkJCQkJCQkKCQkJCQkJCTwvZz4KCQkJCQkJPC9nPgoJCQkJCQk8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMjQzLCAxMjkpIiBmb250LWZhbWlseT0iSGVsdmV0aWNhIiBmb250LXNpemU9IjEycHQiIGZvbnQtd2VpZ2h0PSJub3JtYWwiIGZvbnQtc3R5bGU9Im5vcm1hbCIgZGF0YS1uYW1lPSJDb25zdWx0YVJlc2VydmFzIiBkYXRhLWNvbXBhcnRtZW50PSIyIj4KCQkJCQkJCTxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDgsIDgpIiBmaWxsPSIjMzMzMjJFIiBkYXRhLW5hbWU9IkNvbnN1bHRhUmVzZXJ2YXMiIGRhdGEtY29tcGFydG1lbnQ9IjIiPgoJCQkJCQkJCQoJCQkJCQkJPC9nPgoJCQkJCQk8L2c+CgkJCQkJPC9nPgoJCQkJPC9nPgoJCQk8L2c+CgkJPC9nPgoJPC9nPgo8L3N2Zz4=",
+      "contentType" : "image/svg+xml",
+      "description" : "Diagrama UML gerado do código TypeScript do backend: classes, interfaces, tipos e suas relações.",
+      "elementId" : "7",
       "key" : "C4-codigo",
-      "name" : "Custom View: C4 — Código: módulos e dependências",
+      "name" : "c4-codigo.svg",
       "order" : 4,
-      "relationships" : [ {
-        "id" : "100"
-      }, {
-        "id" : "101"
-      }, {
-        "id" : "102"
-      }, {
-        "id" : "103"
-      }, {
-        "id" : "83"
-      }, {
-        "id" : "84"
-      }, {
-        "id" : "85"
-      }, {
-        "id" : "86"
-      }, {
-        "id" : "87"
-      }, {
-        "id" : "88"
-      }, {
-        "id" : "89"
-      }, {
-        "id" : "90"
-      }, {
-        "id" : "91"
-      }, {
-        "id" : "92"
-      }, {
-        "id" : "93"
-      }, {
-        "id" : "94"
-      }, {
-        "id" : "95"
-      }, {
-        "id" : "96"
-      }, {
-        "id" : "97"
-      }, {
-        "id" : "98"
-      }, {
-        "id" : "99"
-      } ],
-      "title" : "C4 — Código: módulos e dependências"
+      "title" : "c4-codigo.svg"
     } ],
     "systemContextViews" : [ {
       "automaticLayout" : {
@@ -1281,13 +1252,13 @@
       "name" : "System Context View: MH Coworking",
       "order" : 1,
       "relationships" : [ {
-        "id" : "29"
+        "id" : "36"
       }, {
-        "id" : "31"
+        "id" : "38"
       }, {
-        "id" : "34"
+        "id" : "41"
       }, {
-        "id" : "37"
+        "id" : "44"
       } ],
       "softwareSystemId" : "5",
       "title" : "C1 — Contexto do sistema"

@@ -9,7 +9,8 @@
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc --noEmit",
     "start": "node dist/main/server.js",
-    "test": "tsx --test test/*.test.ts"
+    "test": "tsx --test test/*.test.ts",
+    "uml:code": "tsuml2 --glob \"./src/**/*.ts\" --tsconfig \"./tsconfig.json\" --outFile \"../structurizr/c4-codigo.svg\" --memberAssociations --typeLinks=false --nomnoml \"#direction: right\" && node ./scripts/update-uml-workspace.mjs"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",
@@ -28,6 +29,7 @@
     "@types/nodemailer": "^8.0.2",
     "@types/swagger-ui-express": "^4.1.8",
     "tsx": "^4.20.6",
+    "tsuml2": "0.11.0",
     "typescript": "^5.9.3"
   }
 }

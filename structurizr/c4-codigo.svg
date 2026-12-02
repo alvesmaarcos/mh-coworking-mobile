@@ -1,0 +1,434 @@
+<svg version="1.1" baseProfile="full" width="3469.0" height="354.0" viewBox="0 0 3469 354" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ev="http://www.w3.org/2001/xml-events">
+	<desc >#.interface: fill=lightblue
+	#.enumeration: fill=lightgreen
+	#.type: fill=lightgray
+	#direction: right[&lt;interface&gt;UsuarioRepository||+criarUsuario(): Usuario;+buscarPorId(): Usuario \| undefined;+buscarPorEmail(): Usuario \| undefined;+atualizar(): void;+atualizarSenha(): void;+excluir(): void]
+	[&lt;interface&gt;SalaRepository||+criar(): Sala;+buscarPorId(): Sala \| undefined;+listarTodas(): Sala\[\];+atualizar(): Sala;+excluir(): void;+possuiReservasFuturas(): boolean]
+	[&lt;interface&gt;ReservaRepository||+criar(): Reserva;+buscarPorId(): Reserva \| undefined;+listarPorSalaEData(): Reserva\[\];+listar(): ReservaListada\[\];+excluir(): boolean]
+	[&lt;interface&gt;PasswordHasher||+hash(): Promise&lt;string&gt;;+compare(): Promise&lt;boolean&gt;]
+	[&lt;interface&gt;TokenService||+sign(): string;+verify(): UsuarioAutenticado]
+	[&lt;interface&gt;EmailSender||+enviar(): Promise&lt;void&gt;]
+	[&lt;interface&gt;Clock||+now(): Date]
+	[DomainError|+kind: ErrorKind|]
+	[&lt;interface&gt;Usuario|+id: number;+nome: string;+email: string;+senha?: string;+tipo: Perfil|]
+	[&lt;interface&gt;UsuarioAutenticado|+id: number;+tipo: Perfil|]
+	[&lt;interface&gt;Sala|+id: number;+nome: string;+descricao: string \| null;+atributos: string \| null;+valor_hora: number;+imagem_url: string \| null|]
+	[&lt;interface&gt;Reserva|+id: number;+usuario_id: number;+sala_id: number;+data: string;+hora: number;+valor: number|]
+	[&lt;interface&gt;ReservaListada|+sala_nome: string;+usuario_nome: string;+usuario_email?: string|]
+	[&lt;interface&gt;SalaInput|+nome: string;+descricao?: string \| null;+atributos?: string \| null;+valor_hora: string \| number;+imagem_url?: string \| null|]
+	[&lt;interface&gt;ReservaInput|+sala_id: Id;+data: string;+hora: string \| number|]
+	[&lt;interface&gt;ConsultaReservas|+usuarioId: number;+tipo: Perfil;+salaId?: number;+data?: string|]
+	[Reserva]&lt;:--[ReservaListada]</desc>
+	<g stroke-width="1.0" text-align="left" font="12pt Helvetica, Arial, sans-serif" font-size="12pt" font-family="Helvetica" font-weight="normal" font-style="normal">
+		<g font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round" stroke="#33322E">
+			<g stroke="transparent" fill="transparent">
+				<rect x="0.0" y="0.0" height="354.0" width="3469.0" stroke="none"></rect>
+			</g>
+			<g transform="translate(8, 8)" fill="#33322E">
+				<g transform="translate(20, 20)" fill="#eee8d5" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal">
+					<g stroke-dasharray="6 6">
+						<path d="M2602.5 166.3 L2602.5 173 L2602.5 193 L2602.5 193.0 " fill="none"></path>
+					</g>
+					<path d="M2607.8 166.3 L2602.5 166.3 L2597.2 166.3 L2602.5 153.0 Z"></path>
+					<g data-name="SalaRepository">
+						<g fill="lightblue" stroke="#33322E" data-name="SalaRepository">
+							<rect x="0.0" y="0.0" height="153.0" width="299.0" data-name="SalaRepository"></rect>
+							<path d="M0.0 32.0 L299.0 32.0" fill="none" data-name="SalaRepository"></path>
+							<path d="M0.0 40.0 L299.0 40.0" fill="none" data-name="SalaRepository"></path>
+						</g>
+						<g transform="translate(0, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="SalaRepository" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="SalaRepository" data-compartment="0">
+								<text x="141.5" y="14.1" stroke="none" text-anchor="middle" data-name="SalaRepository" data-compartment="0">SalaRepository</text>
+								
+							</g>
+						</g>
+						<g transform="translate(0, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="SalaRepository" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="SalaRepository" data-compartment="1">
+								
+							</g>
+						</g>
+						<g transform="translate(0, 40)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="SalaRepository" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="SalaRepository" data-compartment="2">
+								<text x="0.0" y="14.1" stroke="none" data-name="SalaRepository" data-compartment="2">+criar(): Sala</text>
+								<text x="0.0" y="30.3" stroke="none" data-name="SalaRepository" data-compartment="2">+buscarPorId(): Sala | undefined</text>
+								<text x="0.0" y="46.5" stroke="none" data-name="SalaRepository" data-compartment="2">+listarTodas(): Sala[]</text>
+								<text x="0.0" y="62.7" stroke="none" data-name="SalaRepository" data-compartment="2">+atualizar(): Sala</text>
+								<text x="0.0" y="78.9" stroke="none" data-name="SalaRepository" data-compartment="2">+excluir(): void</text>
+								<text x="0.0" y="95.1" stroke="none" data-name="SalaRepository" data-compartment="2">+possuiReservasFuturas(): boolean</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="ReservaRepository">
+						<g fill="lightblue" stroke="#33322E" data-name="ReservaRepository">
+							<rect x="339.0" y="8.0" height="137.0" width="304.0" data-name="ReservaRepository"></rect>
+							<path d="M339.0 40.0 L643.0 40.0" fill="none" data-name="ReservaRepository"></path>
+							<path d="M339.0 48.0 L643.0 48.0" fill="none" data-name="ReservaRepository"></path>
+						</g>
+						<g transform="translate(339, 8)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="ReservaRepository" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="ReservaRepository" data-compartment="0">
+								<text x="144.0" y="14.1" stroke="none" text-anchor="middle" data-name="ReservaRepository" data-compartment="0">ReservaRepository</text>
+								
+							</g>
+						</g>
+						<g transform="translate(339, 40)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="ReservaRepository" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="ReservaRepository" data-compartment="1">
+								
+							</g>
+						</g>
+						<g transform="translate(339, 48)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="ReservaRepository" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="ReservaRepository" data-compartment="2">
+								<text x="0.0" y="14.1" stroke="none" data-name="ReservaRepository" data-compartment="2">+criar(): Reserva</text>
+								<text x="0.0" y="30.3" stroke="none" data-name="ReservaRepository" data-compartment="2">+buscarPorId(): Reserva | undefined</text>
+								<text x="0.0" y="46.5" stroke="none" data-name="ReservaRepository" data-compartment="2">+listarPorSalaEData(): Reserva[]</text>
+								<text x="0.0" y="62.7" stroke="none" data-name="ReservaRepository" data-compartment="2">+listar(): ReservaListada[]</text>
+								<text x="0.0" y="78.9" stroke="none" data-name="ReservaRepository" data-compartment="2">+excluir(): boolean</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="PasswordHasher">
+						<g fill="lightblue" stroke="#33322E" data-name="PasswordHasher">
+							<rect x="683.0" y="32.5" height="88.0" width="265.0" data-name="PasswordHasher"></rect>
+							<path d="M683.0 64.5 L948.0 64.5" fill="none" data-name="PasswordHasher"></path>
+							<path d="M683.0 72.5 L948.0 72.5" fill="none" data-name="PasswordHasher"></path>
+						</g>
+						<g transform="translate(683, 32.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="PasswordHasher" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="PasswordHasher" data-compartment="0">
+								<text x="124.5" y="14.1" stroke="none" text-anchor="middle" data-name="PasswordHasher" data-compartment="0">PasswordHasher</text>
+								
+							</g>
+						</g>
+						<g transform="translate(683, 64.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="PasswordHasher" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="PasswordHasher" data-compartment="1">
+								
+							</g>
+						</g>
+						<g transform="translate(683, 72.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="PasswordHasher" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="PasswordHasher" data-compartment="2">
+								<text x="0.0" y="14.1" stroke="none" data-name="PasswordHasher" data-compartment="2">+hash(): Promise&lt;string&gt;</text>
+								<text x="0.0" y="30.3" stroke="none" data-name="PasswordHasher" data-compartment="2">+compare(): Promise&lt;boolean&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="TokenService">
+						<g fill="lightblue" stroke="#33322E" data-name="TokenService">
+							<rect x="988.0" y="32.5" height="88.0" width="246.0" data-name="TokenService"></rect>
+							<path d="M988.0 64.5 L1234.0 64.5" fill="none" data-name="TokenService"></path>
+							<path d="M988.0 72.5 L1234.0 72.5" fill="none" data-name="TokenService"></path>
+						</g>
+						<g transform="translate(988, 32.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="TokenService" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="TokenService" data-compartment="0">
+								<text x="115.0" y="14.1" stroke="none" text-anchor="middle" data-name="TokenService" data-compartment="0">TokenService</text>
+								
+							</g>
+						</g>
+						<g transform="translate(988, 64.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="TokenService" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="TokenService" data-compartment="1">
+								
+							</g>
+						</g>
+						<g transform="translate(988, 72.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="TokenService" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="TokenService" data-compartment="2">
+								<text x="0.0" y="14.1" stroke="none" data-name="TokenService" data-compartment="2">+sign(): string</text>
+								<text x="0.0" y="30.3" stroke="none" data-name="TokenService" data-compartment="2">+verify(): UsuarioAutenticado</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="EmailSender">
+						<g fill="lightblue" stroke="#33322E" data-name="EmailSender">
+							<rect x="1274.0" y="40.5" height="72.0" width="214.0" data-name="EmailSender"></rect>
+							<path d="M1274.0 72.5 L1488.0 72.5" fill="none" data-name="EmailSender"></path>
+							<path d="M1274.0 80.5 L1488.0 80.5" fill="none" data-name="EmailSender"></path>
+						</g>
+						<g transform="translate(1274, 40.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="EmailSender" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="EmailSender" data-compartment="0">
+								<text x="99.0" y="14.1" stroke="none" text-anchor="middle" data-name="EmailSender" data-compartment="0">EmailSender</text>
+								
+							</g>
+						</g>
+						<g transform="translate(1274, 72.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="EmailSender" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="EmailSender" data-compartment="1">
+								
+							</g>
+						</g>
+						<g transform="translate(1274, 80.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="EmailSender" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="EmailSender" data-compartment="2">
+								<text x="0.0" y="14.1" stroke="none" data-name="EmailSender" data-compartment="2">+enviar(): Promise&lt;void&gt;</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="Clock">
+						<g fill="lightblue" stroke="#33322E" data-name="Clock">
+							<rect x="1528.0" y="40.5" height="72.0" width="117.0" data-name="Clock"></rect>
+							<path d="M1528.0 72.5 L1645.0 72.5" fill="none" data-name="Clock"></path>
+							<path d="M1528.0 80.5 L1645.0 80.5" fill="none" data-name="Clock"></path>
+						</g>
+						<g transform="translate(1528, 40.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Clock" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Clock" data-compartment="0">
+								<text x="50.5" y="14.1" stroke="none" text-anchor="middle" data-name="Clock" data-compartment="0">Clock</text>
+								
+							</g>
+						</g>
+						<g transform="translate(1528, 72.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Clock" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="Clock" data-compartment="1">
+								
+							</g>
+						</g>
+						<g transform="translate(1528, 80.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Clock" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Clock" data-compartment="2">
+								<text x="0.0" y="14.1" stroke="none" data-name="Clock" data-compartment="2">+now(): Date</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="DomainError">
+						<g fill="#eee8d5" stroke="#33322E" data-name="DomainError">
+							<rect x="1685.0" y="40.5" height="72.0" width="143.0" data-name="DomainError"></rect>
+							<path d="M1685.0 72.5 L1828.0 72.5" fill="none" data-name="DomainError"></path>
+							<path d="M1685.0 104.5 L1828.0 104.5" fill="none" data-name="DomainError"></path>
+						</g>
+						<g transform="translate(1685, 40.5)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="DomainError" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="DomainError" data-compartment="0">
+								<text x="63.5" y="14.1" stroke="none" text-anchor="middle" data-name="DomainError" data-compartment="0">DomainError</text>
+								
+							</g>
+						</g>
+						<g transform="translate(1685, 72.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="DomainError" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="DomainError" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="DomainError" data-compartment="1">+kind: ErrorKind</text>
+								
+							</g>
+						</g>
+						<g transform="translate(1685, 104.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="DomainError" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="DomainError" data-compartment="2">
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="Usuario">
+						<g fill="lightblue" stroke="#33322E" data-name="Usuario">
+							<rect x="1868.0" y="8.0" height="137.0" width="139.0" data-name="Usuario"></rect>
+							<path d="M1868.0 40.0 L2007.0 40.0" fill="none" data-name="Usuario"></path>
+							<path d="M1868.0 137.0 L2007.0 137.0" fill="none" data-name="Usuario"></path>
+						</g>
+						<g transform="translate(1868, 8)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Usuario" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Usuario" data-compartment="0">
+								<text x="61.5" y="14.1" stroke="none" text-anchor="middle" data-name="Usuario" data-compartment="0">Usuario</text>
+								
+							</g>
+						</g>
+						<g transform="translate(1868, 40)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Usuario" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Usuario" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="Usuario" data-compartment="1">+id: number</text>
+								<text x="0.0" y="30.3" stroke="none" data-name="Usuario" data-compartment="1">+nome: string</text>
+								<text x="0.0" y="46.5" stroke="none" data-name="Usuario" data-compartment="1">+email: string</text>
+								<text x="0.0" y="62.7" stroke="none" data-name="Usuario" data-compartment="1">+senha?: string</text>
+								<text x="0.0" y="78.9" stroke="none" data-name="Usuario" data-compartment="1">+tipo: Perfil</text>
+								
+							</g>
+						</g>
+						<g transform="translate(1868, 137)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Usuario" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="Usuario" data-compartment="2">
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="UsuarioAutenticado">
+						<g fill="lightblue" stroke="#33322E" data-name="UsuarioAutenticado">
+							<rect x="2047.0" y="32.5" height="88.0" width="171.0" data-name="UsuarioAutenticado"></rect>
+							<path d="M2047.0 64.5 L2218.0 64.5" fill="none" data-name="UsuarioAutenticado"></path>
+							<path d="M2047.0 112.5 L2218.0 112.5" fill="none" data-name="UsuarioAutenticado"></path>
+						</g>
+						<g transform="translate(2047, 32.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="UsuarioAutenticado" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="UsuarioAutenticado" data-compartment="0">
+								<text x="77.5" y="14.1" stroke="none" text-anchor="middle" data-name="UsuarioAutenticado" data-compartment="0">UsuarioAutenticado</text>
+								
+							</g>
+						</g>
+						<g transform="translate(2047, 64.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="UsuarioAutenticado" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="UsuarioAutenticado" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="UsuarioAutenticado" data-compartment="1">+id: number</text>
+								<text x="0.0" y="30.3" stroke="none" data-name="UsuarioAutenticado" data-compartment="1">+tipo: Perfil</text>
+								
+							</g>
+						</g>
+						<g transform="translate(2047, 112.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="UsuarioAutenticado" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="UsuarioAutenticado" data-compartment="2">
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="Sala">
+						<g fill="lightblue" stroke="#33322E" data-name="Sala">
+							<rect x="2258.0" y="0.0" height="153.0" width="215.0" data-name="Sala"></rect>
+							<path d="M2258.0 32.0 L2473.0 32.0" fill="none" data-name="Sala"></path>
+							<path d="M2258.0 145.0 L2473.0 145.0" fill="none" data-name="Sala"></path>
+						</g>
+						<g transform="translate(2258, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Sala" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Sala" data-compartment="0">
+								<text x="99.5" y="14.1" stroke="none" text-anchor="middle" data-name="Sala" data-compartment="0">Sala</text>
+								
+							</g>
+						</g>
+						<g transform="translate(2258, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Sala" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Sala" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="Sala" data-compartment="1">+id: number</text>
+								<text x="0.0" y="30.3" stroke="none" data-name="Sala" data-compartment="1">+nome: string</text>
+								<text x="0.0" y="46.5" stroke="none" data-name="Sala" data-compartment="1">+descricao: string | null</text>
+								<text x="0.0" y="62.7" stroke="none" data-name="Sala" data-compartment="1">+atributos: string | null</text>
+								<text x="0.0" y="78.9" stroke="none" data-name="Sala" data-compartment="1">+valor_hora: number</text>
+								<text x="0.0" y="95.1" stroke="none" data-name="Sala" data-compartment="1">+imagem_url: string | null</text>
+								
+							</g>
+						</g>
+						<g transform="translate(2258, 145)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Sala" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="Sala" data-compartment="2">
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="Reserva">
+						<g fill="lightblue" stroke="#33322E" data-name="Reserva">
+							<rect x="2513.0" y="0.0" height="153.0" width="179.0" data-name="Reserva"></rect>
+							<path d="M2513.0 32.0 L2692.0 32.0" fill="none" data-name="Reserva"></path>
+							<path d="M2513.0 145.0 L2692.0 145.0" fill="none" data-name="Reserva"></path>
+						</g>
+						<g transform="translate(2513, 0)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Reserva" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Reserva" data-compartment="0">
+								<text x="81.5" y="14.1" stroke="none" text-anchor="middle" data-name="Reserva" data-compartment="0">Reserva</text>
+								
+							</g>
+						</g>
+						<g transform="translate(2513, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Reserva" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Reserva" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="Reserva" data-compartment="1">+id: number</text>
+								<text x="0.0" y="30.3" stroke="none" data-name="Reserva" data-compartment="1">+usuario_id: number</text>
+								<text x="0.0" y="46.5" stroke="none" data-name="Reserva" data-compartment="1">+sala_id: number</text>
+								<text x="0.0" y="62.7" stroke="none" data-name="Reserva" data-compartment="1">+data: string</text>
+								<text x="0.0" y="78.9" stroke="none" data-name="Reserva" data-compartment="1">+hora: number</text>
+								<text x="0.0" y="95.1" stroke="none" data-name="Reserva" data-compartment="1">+valor: number</text>
+								
+							</g>
+						</g>
+						<g transform="translate(2513, 145)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Reserva" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="Reserva" data-compartment="2">
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="ReservaListada">
+						<g fill="lightblue" stroke="#33322E" data-name="ReservaListada">
+							<rect x="2502.0" y="193.0" height="105.0" width="201.0" data-name="ReservaListada"></rect>
+							<path d="M2502.0 225.0 L2703.0 225.0" fill="none" data-name="ReservaListada"></path>
+							<path d="M2502.0 290.0 L2703.0 290.0" fill="none" data-name="ReservaListada"></path>
+						</g>
+						<g transform="translate(2502, 193)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="ReservaListada" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="ReservaListada" data-compartment="0">
+								<text x="92.5" y="14.1" stroke="none" text-anchor="middle" data-name="ReservaListada" data-compartment="0">ReservaListada</text>
+								
+							</g>
+						</g>
+						<g transform="translate(2502, 225)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="ReservaListada" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="ReservaListada" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="ReservaListada" data-compartment="1">+sala_nome: string</text>
+								<text x="0.0" y="30.3" stroke="none" data-name="ReservaListada" data-compartment="1">+usuario_nome: string</text>
+								<text x="0.0" y="46.5" stroke="none" data-name="ReservaListada" data-compartment="1">+usuario_email?: string</text>
+								
+							</g>
+						</g>
+						<g transform="translate(2502, 290)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="ReservaListada" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="ReservaListada" data-compartment="2">
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="SalaInput">
+						<g fill="lightblue" stroke="#33322E" data-name="SalaInput">
+							<rect x="2732.0" y="8.0" height="137.0" width="240.0" data-name="SalaInput"></rect>
+							<path d="M2732.0 40.0 L2972.0 40.0" fill="none" data-name="SalaInput"></path>
+							<path d="M2732.0 137.0 L2972.0 137.0" fill="none" data-name="SalaInput"></path>
+						</g>
+						<g transform="translate(2732, 8)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="SalaInput" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="SalaInput" data-compartment="0">
+								<text x="112.0" y="14.1" stroke="none" text-anchor="middle" data-name="SalaInput" data-compartment="0">SalaInput</text>
+								
+							</g>
+						</g>
+						<g transform="translate(2732, 40)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="SalaInput" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="SalaInput" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="SalaInput" data-compartment="1">+nome: string</text>
+								<text x="0.0" y="30.3" stroke="none" data-name="SalaInput" data-compartment="1">+descricao?: string | null</text>
+								<text x="0.0" y="46.5" stroke="none" data-name="SalaInput" data-compartment="1">+atributos?: string | null</text>
+								<text x="0.0" y="62.7" stroke="none" data-name="SalaInput" data-compartment="1">+valor_hora: string | number</text>
+								<text x="0.0" y="78.9" stroke="none" data-name="SalaInput" data-compartment="1">+imagem_url?: string | null</text>
+								
+							</g>
+						</g>
+						<g transform="translate(2732, 137)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="SalaInput" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="SalaInput" data-compartment="2">
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="ReservaInput">
+						<g fill="lightblue" stroke="#33322E" data-name="ReservaInput">
+							<rect x="3012.0" y="24.0" height="105.0" width="191.0" data-name="ReservaInput"></rect>
+							<path d="M3012.0 56.0 L3203.0 56.0" fill="none" data-name="ReservaInput"></path>
+							<path d="M3012.0 121.0 L3203.0 121.0" fill="none" data-name="ReservaInput"></path>
+						</g>
+						<g transform="translate(3012, 24)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="ReservaInput" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="ReservaInput" data-compartment="0">
+								<text x="87.5" y="14.1" stroke="none" text-anchor="middle" data-name="ReservaInput" data-compartment="0">ReservaInput</text>
+								
+							</g>
+						</g>
+						<g transform="translate(3012, 56)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="ReservaInput" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="ReservaInput" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="ReservaInput" data-compartment="1">+sala_id: Id</text>
+								<text x="0.0" y="30.3" stroke="none" data-name="ReservaInput" data-compartment="1">+data: string</text>
+								<text x="0.0" y="46.5" stroke="none" data-name="ReservaInput" data-compartment="1">+hora: string | number</text>
+								
+							</g>
+						</g>
+						<g transform="translate(3012, 121)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="ReservaInput" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="ReservaInput" data-compartment="2">
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="ConsultaReservas">
+						<g fill="lightblue" stroke="#33322E" data-name="ConsultaReservas">
+							<rect x="3243.0" y="16.0" height="121.0" width="170.0" data-name="ConsultaReservas"></rect>
+							<path d="M3243.0 48.0 L3413.0 48.0" fill="none" data-name="ConsultaReservas"></path>
+							<path d="M3243.0 129.0 L3413.0 129.0" fill="none" data-name="ConsultaReservas"></path>
+						</g>
+						<g transform="translate(3243, 16)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="ConsultaReservas" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="ConsultaReservas" data-compartment="0">
+								<text x="77.0" y="14.1" stroke="none" text-anchor="middle" data-name="ConsultaReservas" data-compartment="0">ConsultaReservas</text>
+								
+							</g>
+						</g>
+						<g transform="translate(3243, 48)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="ConsultaReservas" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="ConsultaReservas" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="ConsultaReservas" data-compartment="1">+usuarioId: number</text>
+								<text x="0.0" y="30.3" stroke="none" data-name="ConsultaReservas" data-compartment="1">+tipo: Perfil</text>
+								<text x="0.0" y="46.5" stroke="none" data-name="ConsultaReservas" data-compartment="1">+salaId?: number</text>
+								<text x="0.0" y="62.7" stroke="none" data-name="ConsultaReservas" data-compartment="1">+data?: string</text>
+								
+							</g>
+						</g>
+						<g transform="translate(3243, 129)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="ConsultaReservas" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" data-name="ConsultaReservas" data-compartment="2">
+								
+							</g>
+						</g>
+					</g>
+				</g>
+			</g>
+		</g>
+	</g>
+</svg>
