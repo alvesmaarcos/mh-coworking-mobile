@@ -35,7 +35,13 @@ em contato no WhatsApp slecionando uma
 sala por determinado prazo.
 
 ### API REST
-Tecnologias: [linguagem, framework, banco de dados e ferramentas utilizadas]. 
+Tecnologias:
+- Node.js;
+- Express 5 para implementação da API REST;
+- SQLite e better-sqlite3 para persistência de dados;
+- JSON Web Token (JWT) para autenticação e autorização;
+- bcrypt para proteção das senhas;
+- Swagger/OpenAPI para documentação dos endpoints;
 
 **Pré-requisitos:**
 
@@ -71,15 +77,26 @@ Caso o SMTP não seja configurado, os códigos de recuperação de senha serão 
 **Inicialização em desenvolvimento:**
 
 ```bash
+cd backend
 npm run dev
 ```
 
 **Compilação e execução:**
 
 ```bash
+cd backend
 npm run build
 npm start
 ```
+
+**Visualização do Front-end:**
+
+```bash
+cd frontend
+npx expo start
+```
+
+
 
 - API: http://localhost:3000
 - Swagger: http://localhost:3000/docs
